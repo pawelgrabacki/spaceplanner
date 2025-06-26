@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:spaceplanner"
-        xmlns:userControl="clr-namespace:spaceplanner.View.UserControls"
+        xmlns:UserControls="clr-namespace:spaceplanner.View.UserControls"
         mc:Ignorable="d"
         Title="Spaceplanner" Height="450" Width="800">
 
@@ -20,7 +20,7 @@
         </Grid.RowDefinitions>
         
         <!-- Menu and Top Panel -->
-        <userControls:MenuBar />
+        
 
         <!-- Main Content -->
         <Grid Grid.Row="1">
@@ -31,11 +31,12 @@
             </Grid.ColumnDefinitions>
 
             <Rectangle Grid.Column="0" Fill="CadetBlue"/>
-            <Rectangle Grid.Column="2" Fill="Violet"/>
+            <UserControls:ClearableTextBox Grid.Column="0"/>
         </Grid>
 
         <!-- Footer -->
         <Rectangle Grid.Row="2" Fill="LightGray"/>
-           
+        <UserControls:MenuBar />
+        
     </Grid>
 </Window>
