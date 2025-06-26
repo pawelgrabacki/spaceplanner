@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Diagnostics;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -19,6 +20,23 @@ namespace spaceplanner
         public MainWindow()
         {
             InitializeComponent();
+
+            // Sample array
+            string[] furniture = { "couch", "chair", "bed", "armchair" };
+
+            // Populate the ListBox
+            MyListBox.ItemsSource = furniture;
         }
+
+        private void ListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (MyListBox.SelectedItem != null)
+            {
+                string selected = MyListBox.SelectedItem.ToString();
+                MessageBox.Show($"You selected: {selected}");
+            }
+        }
+
+       
     }
 }
