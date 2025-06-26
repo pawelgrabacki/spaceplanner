@@ -7,7 +7,18 @@
         mc:Ignorable="d"
         Title="Spaceplanner" Height="450" Width="800">
     <Grid>
-        <TextBlock HorizontalAlignment="Center" Margin="0,138,0,0" TextWrapping="Wrap" Text="HelloWorld" VerticalAlignment="Top" Height="101" Width="362" FontSize="60"/>
+        <Grid.RowDefinitions>
+<!-- Menu-->
+            <RowDefinition Height="70"/>
+ <!--Content-->
+            <RowDefinition/>
+ <!--Footer-->
+            <RowDefinition Height="70"/>
+        </Grid.RowDefinitions>
+
+        <Rectangle Grid.Row="1" Fill="LightBlue"></Rectangle>
+        <Rectangle Grid.Row="2" Fill="LightGray"></Rectangle>
+
 
     </Grid>
 </Window>
