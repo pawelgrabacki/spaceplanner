@@ -24,5 +24,23 @@ namespace spaceplanner.View.UserControls
         {
             InitializeComponent();
         }
+
+
+        private void Cell_Click(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is Border cell)
+            {
+                var currentColor = ((SolidColorBrush)cell.Background).Color;
+                cell.Background = new SolidColorBrush(currentColor == Colors.LightGreen ? Colors.White : Colors.LightGreen);
+
+            }
+        }
+        private void MyRectangle_Click(object sender, MouseButtonEventArgs e)
+        {
+            MyRectangle.Visibility = Visibility.Collapsed;
+            //MyTextBox.Visibility = Visibility.Visible;
+        }
+
+
     }
 }

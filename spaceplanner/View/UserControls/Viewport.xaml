@@ -5,42 +5,60 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:spaceplanner.View.UserControls"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-        <Viewport3D Name="MyViewport">
-            <!-- Camera -->
-            <Viewport3D.Camera>
-                <PerspectiveCamera Position="3,3,3" LookDirection="-3,-3,-3" UpDirection="0,1,0" FieldOfView="60"/>
-            </Viewport3D.Camera>
+             d:DesignHeight="400" d:DesignWidth="400"
+             Width="400"
+             Height="400">
 
-            <!-- Light -->
-            <ModelVisual3D>
-                <ModelVisual3D.Content>
-                    <DirectionalLight Color="White" Direction="-1,-1,-1"/>
-                </ModelVisual3D.Content>
-            </ModelVisual3D>
 
-            <!-- 3D Model -->
-            <ModelVisual3D>
-                <ModelVisual3D.Content>
-                    <GeometryModel3D>
-                        <GeometryModel3D.Geometry>
-                            <MeshGeometry3D
-                                Positions="-1,-1,1  1,-1,1  1,1,1  -1,1,1
-                                           -1,-1,-1 1,-1,-1 1,1,-1 -1,1,-1"
-                                TriangleIndices="0 1 2 0 2 3
-                                                 1 5 6 1 6 2
-                                                 5 4 7 5 7 6
-                                                 4 0 3 4 3 7
-                                                 3 2 6 3 6 7
-                                                 4 5 1 4 1 0"/>
-                        </GeometryModel3D.Geometry>
-                        <GeometryModel3D.Material>
-                            <DiffuseMaterial Brush="Orange"/>
-                        </GeometryModel3D.Material>
-                    </GeometryModel3D>
-                </ModelVisual3D.Content>
-            </ModelVisual3D>
-        </Viewport3D>
-    </Grid>
+    <Grid x:Name="MainGrid" Background="LightBlue">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+            <!-- Add clickable cells -->
+        <Border x:Name="MyRectangle" Grid.Row="0" Grid.Column="0" Background="White" BorderBrush="Gray" BorderThickness="1"
+                    MouseLeftButtonDown="Cell_Click"/>
+            <Border Grid.Row="0" Grid.Column="1" Background="White" BorderBrush="Gray" BorderThickness="1"
+                    MouseLeftButtonDown="Cell_Click"/>
+            <Border Grid.Row="0" Grid.Column="2" Background="White" BorderBrush="Gray" BorderThickness="1"
+                    MouseLeftButtonDown="Cell_Click"/>
+            <Border Grid.Row="0" Grid.Column="3" Background="White" BorderBrush="Gray" BorderThickness="1"
+        MouseLeftButtonDown="Cell_Click"/>
+        <Border Grid.Row="1" Grid.Column="0" Background="White" BorderBrush="Gray" BorderThickness="1"
+            MouseLeftButtonDown="Cell_Click"/>
+        <Border Grid.Row="1" Grid.Column="1" Background="White" BorderBrush="Gray" BorderThickness="1"
+            MouseLeftButtonDown="Cell_Click"/>
+        <Border Grid.Row="1" Grid.Column="2" Background="White" BorderBrush="Gray" BorderThickness="1"
+            MouseLeftButtonDown="Cell_Click"/>
+        <Border Grid.Row="1" Grid.Column="3" Background="White" BorderBrush="Gray" BorderThickness="1"
+MouseLeftButtonDown="Cell_Click"/>
+        <Border Grid.Row="2" Grid.Column="0" Background="White" BorderBrush="Gray" BorderThickness="1"
+            MouseLeftButtonDown="Cell_Click"/>
+        <Border Grid.Row="2" Grid.Column="1" Background="White" BorderBrush="Gray" BorderThickness="1"
+            MouseLeftButtonDown="Cell_Click"/>
+        <Border Grid.Row="2" Grid.Column="2" Background="White" BorderBrush="Gray" BorderThickness="1"
+            MouseLeftButtonDown="Cell_Click"/>
+        <Border Grid.Row="2" Grid.Column="3" Background="White" BorderBrush="Gray" BorderThickness="1"
+MouseLeftButtonDown="Cell_Click"/>
+        <Border Grid.Row="3" Grid.Column="0" Background="White" BorderBrush="Gray" BorderThickness="1"
+            MouseLeftButtonDown="Cell_Click"/>
+        <Border Grid.Row="3" Grid.Column="1" Background="White" BorderBrush="Gray" BorderThickness="1"
+            MouseLeftButtonDown="Cell_Click"/>
+        <Border Grid.Row="3" Grid.Column="2" Background="White" BorderBrush="Gray" BorderThickness="1"
+            MouseLeftButtonDown="Cell_Click"/>
+        <Border Grid.Row="3" Grid.Column="3" Background="White" BorderBrush="Gray" BorderThickness="1"
+MouseLeftButtonDown="Cell_Click"/>
+        <!-- Add more cells as needed... -->
+
+        </Grid>
+    
 </UserControl>
