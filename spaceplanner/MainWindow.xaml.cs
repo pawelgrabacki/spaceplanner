@@ -20,7 +20,7 @@ namespace spaceplanner
         public MainWindow()
         {
             InitializeComponent();
-
+            //  105 Prosty program do projektowania wnętrz może być w 2D 15939
             // Sample array
             string[] furniture = { "couch", "chair", "bed", "armchair" };
 
