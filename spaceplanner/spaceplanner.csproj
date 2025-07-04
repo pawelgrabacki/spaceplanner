@@ -9,10 +9,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="View\Assets\favicon.ico" />
     <None Remove="View\Assets\sample.png" />
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="View\Assets\favicon.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="View\Assets\sample.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>

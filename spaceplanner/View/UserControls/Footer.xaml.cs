@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,19 +16,13 @@ using System.Windows.Shapes;
 namespace spaceplanner.View.UserControls
 {
     /// <summary>
-    /// Logika interakcji dla klasy Test.xaml
+    /// Logika interakcji dla klasy Footer.xaml
     /// </summary>
-    public partial class Test : UserControl
+    public partial class Footer : UserControl
     {
-        public Test()
+        public Footer()
         {
             InitializeComponent();
         }
-        private void MyRectangle_Click(object sender, MouseButtonEventArgs e)
-        {
-            MyRectangle.Visibility = Visibility.Collapsed;
-           
-        }
-
     }
 }

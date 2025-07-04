@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:spaceplanner"
         xmlns:UserControls="clr-namespace:spaceplanner.View.UserControls"
         mc:Ignorable="d"
-        Title="Spaceplanner" Height="600" Width="800">
+        Title="Spaceplanner" Height="720" Width="1280">
+   
 
 
     <Grid>
@@ -26,22 +27,24 @@
         <!-- Main Content -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="20*"/>
-                <ColumnDefinition Width="60*"/>
+               
+                <ColumnDefinition Width="80*"/>
                 <ColumnDefinition Width="20*"/>
             </Grid.ColumnDefinitions>
 
-            <Rectangle Grid.Column="0" Fill="CadetBlue"/>
-            <UserControls:ClearableTextBox Grid.Column="0"/>
-            <UserControls:Viewport Grid.ColumnSpan="2" Margin="150,-10,10,10"/> 
-            <ListBox x:Name="MyListBox" Grid.Column="2" SelectionChanged="ListBox_SelectionChanged"/>
+
+
+            <Rectangle Grid.Column="0"/>
+            <ListBox x:Name="MyListBox" Grid.Column="1"/>
         </Grid>
         
 
         <!-- Footer -->
-        <Rectangle Grid.Row="2" Fill="LightGray"/>
         <UserControls:MenuBar />
-        
+        <UserControls:Footer Grid.Row="2"/>
+       
+
+
 
     </Grid>
 </Window>

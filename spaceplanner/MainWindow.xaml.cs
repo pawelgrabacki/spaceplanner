@@ -22,21 +22,13 @@ namespace spaceplanner
             InitializeComponent();
             //  105 Prosty program do projektowania wnętrz może być w 2D 15939
             // Sample array
-            string[] furniture = { "couch", "chair", "bed", "armchair" };
+            string[] furniture = { "couch", "chair", "bed", "armchair", "armchair", "armchair", "armchair" };
 
             // Populate the ListBox
             MyListBox.ItemsSource = furniture;
         }
 
-        private void ListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (MyListBox.SelectedItem != null)
-            {
-                string selected = MyListBox.SelectedItem.ToString();
-                MessageBox.Show($"You selected: {selected}");
-            }
-        }
-
+       
        
     }
 }
