@@ -1,5 +1,8 @@
-﻿using System.Diagnostics;
+﻿using spaceplanner.View.UserControls;
+using System;
+using System.Diagnostics;
 using System.Text;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -9,6 +12,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
+using System.IO;
 
 namespace spaceplanner
 {
@@ -17,18 +22,33 @@ namespace spaceplanner
     /// </summary>
     public partial class MainWindow : Window
     {
+
+      
         public MainWindow()
         {
             InitializeComponent();
-            //  105 Prosty program do projektowania wnętrz może być w 2D 15939
-            // Sample array
-            string[] furniture = { "couch", "chair", "bed", "armchair", "armchair", "armchair", "armchair" };
 
-            // Populate the ListBox
-            MyListBox.ItemsSource = furniture;
+
+
+
+            Footer.XText = "HI";
+            Footer.YText = "YY";
+            Footer.ZText = "ZZ";
+
+
+
+
+
         }
 
-       
-       
+
+
+
+
+
+
+
+
+
     }
 }

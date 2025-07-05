@@ -16,13 +16,21 @@ using System.Windows.Shapes;
 namespace spaceplanner.View.UserControls
 {
     /// <summary>
-    /// Logika interakcji dla klasy PositionInfo.xaml
+    /// Logika interakcji dla klasy Viewport.xaml
     /// </summary>
-    public partial class PositionInfo : UserControl
+    public partial class Viewport : UserControl
     {
-        public PositionInfo()
+        public Viewport()
         {
             InitializeComponent();
+
+        
+
+
         }
+
+
+
+       
     }
 }

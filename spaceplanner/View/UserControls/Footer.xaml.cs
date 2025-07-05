@@ -24,5 +24,23 @@ namespace spaceplanner.View.UserControls
         {
             InitializeComponent();
         }
+        public string XText
+        {
+            get => TextBoxX.Text;
+            set => TextBoxX.Text = value;
+        }
+
+        public string YText
+        {
+            get => TextBoxY.Text;
+            set => TextBoxY.Text = value;
+        }
+
+        public string ZText
+        {
+            get => TextBoxZ.Text;
+            set => TextBoxZ.Text = value;
+        }
     }
 }
+

@@ -8,44 +8,50 @@
         mc:Ignorable="d"
         Title="Spaceplanner" Height="720" Width="1280"
 		Icon="View/Assets/favicon.ico">
-   
-
-
-    <Grid>
-        <!-- Define Main Rows -->
-        <Grid.RowDefinitions>
-            <RowDefinition Height="70"/>
-            <!-- Header -->
-            <RowDefinition/>
-            <!-- Content -->
-            <RowDefinition Height="70"/>
-            <!-- Footer -->
-        </Grid.RowDefinitions>
-
-        <!-- Menu and Top Panel -->
-
-
-        <!-- Main Content -->
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-               
-                <ColumnDefinition Width="80*"/>
-                <ColumnDefinition Width="20*"/>
-            </Grid.ColumnDefinitions>
 
 
 
-            <Rectangle Grid.Column="0"/>
-            <ListBox x:Name="MyListBox" Grid.Column="1"/>
-        </Grid>
-        
+	<Grid>
+		<!-- Define Main Rows -->
+		<Grid.RowDefinitions>
+			<RowDefinition Height="70"/>
+			<!-- Header -->
+			<RowDefinition/>
+			<!-- Content -->
+			<RowDefinition Height="70"/>
+			<!-- Footer -->
+		</Grid.RowDefinitions>
 
-        <!-- Footer -->
-        <UserControls:MenuBar />
-        <UserControls:Footer Grid.Row="2"/>
-       
+		<!-- Menu and Top Panel -->
+
+
+		<!-- Main Content -->
+		<Grid Grid.Row="1">
+			<Grid.ColumnDefinitions>
+
+				<ColumnDefinition Width="80*"/>
+				<ColumnDefinition Width="20*"/>
+			</Grid.ColumnDefinitions>
 
 
 
-    </Grid>
+			<UserControls:Viewport Grid.Row="1" />
+			<ListBox x:Name="MyListBox" Grid.Column="1"/>
+		</Grid>
+
+
+
+		<UserControls:MenuBar />
+
+		<!-- Footer -->
+		<UserControls:Footer x:Name="Footer" Grid.Row="2"/>
+
+
+
+
+
+
+
+
+	</Grid>
 </Window>
