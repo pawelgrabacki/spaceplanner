@@ -33,7 +33,9 @@ namespace spaceplanner.View.UserControls
                 string filePath = saveFileDialog.FileName;
 
                 // You can customize this text or get it from a TextBox etc.
-                string content = "Hello, this is your saved file!";
+                string content ="test";
+                
+                
 
                 File.WriteAllText(filePath, content);
 

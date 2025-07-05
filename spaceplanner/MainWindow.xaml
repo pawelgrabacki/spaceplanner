@@ -37,11 +37,13 @@
 
 			<UserControls:Viewport Grid.Row="1" />
 			<ListBox x:Name="MyListBox" Grid.Column="1"/>
+			<Button  Width ="100" Height="100" Content="Save to JSON" Click="SaveToJson_Click" />
+			<Button  Width ="100" Height="100" Content="Load from JSON" Click="LoadFromJson_Click" Margin="580,232,344,232" />
 		</Grid>
 
 
 
-		<UserControls:MenuBar />
+		<UserControls:MenuBar x:Name="MenuBar"/>
 
 		<!-- Footer -->
 		<UserControls:Footer x:Name="Footer" Grid.Row="2"/>
