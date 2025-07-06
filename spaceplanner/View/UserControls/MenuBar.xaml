@@ -48,12 +48,12 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <GroupBox Grid.Column="1" Header="Space dimmentions " Margin="1,0,-210,4" >
+            <GroupBox Grid.Column="1" Header="Space dimmentions " Margin="1,0,-210,4"  BorderBrush="Black" BorderThickness="1">
                 <StackPanel  Orientation="Horizontal" Margin="-3,0,1,0" Height="30">
                     <Label>X:</Label>
-                    <TextBox x:Name="dimmentionsX_" Height="20" Width="82"  Text="100cm"/>
+                    <TextBox x:Name="dimmentionsX" Height="20" Width="82"  Text="100cm"/>
                     <Label>Y:</Label>
-                    <TextBox x:Name="dimmentionsX_Kopiuj" Height="20" Width="83" Margin="0" Text="100cm"/>
+                    <TextBox x:Name="dimmentionsY" Height="20" Width="83" Margin="0" Text="100cm"/>
 
 
 

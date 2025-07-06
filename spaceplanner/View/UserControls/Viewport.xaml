@@ -6,5 +6,5 @@
              xmlns:local="clr-namespace:spaceplanner.View.UserControls"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid Background="White"/>
+    <Canvas x:Name="MyCanvas"  Background="White"/>
 </UserControl>

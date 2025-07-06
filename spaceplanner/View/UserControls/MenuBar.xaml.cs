@@ -13,6 +13,19 @@ namespace spaceplanner.View.UserControls
             InitializeComponent();
         }
 
+
+        public string dimmX
+        {
+            get => dimmentionsX.Text;
+            set => dimmentionsX.Text = value;
+        }
+
+        public string dimmY
+        {
+            get => dimmentionsY.Text;
+            set => dimmentionsY.Text = value;
+        }
+
         private void SaveFile(object sender, RoutedEventArgs e)
         {
             SaveTextToFile();

@@ -18,24 +18,26 @@ using static spaceplanner.MainWindow;
 
 namespace spaceplanner
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
+   // 15939 Paweł Grabacki
     public partial class MainWindow : Window
     {
 
-
+        private DispatcherTimer _timer;
+       
+        
+        
         public MainWindow()
         {
+
+
             InitializeComponent();
+            OnLoad();
+            InitializeTimer();
+
+            
 
 
-            string[] items = { "a", "b", "c", "d", "e", "f" };
-            foreach (var item in items)
-            {
-                SideBar.MyListbox.Items.Add(item);
-               // Sidebar.MyListBox.Items.Add(item);
-            }
+           
 
 
 
@@ -44,7 +46,92 @@ namespace spaceplanner
             string footerX = Footer.XText;
             Footer.YText = "YY";
             Footer.ZText = "ZZ";
+
+            string dimmX = MenuBar.dimmX;
+            string dimmY = MenuBar.dimmY;
+
+
         }
+
+        /////////////////////////////////////////// Updates every 1 second //////////////////////////////////////////
+
+
+
+
+
+
+        private void Timer_Tick(object sender, EventArgs e)
+        {
+            string[] items = { "a", "b", "c", "d", "e", "f" };
+            foreach (var item in items)
+            {
+                SideBar.MyListbox.Items.Add(item);
+                // Sidebar.MyListBox.Items.Add(item);
+            }
+            tesx.Text = DateTime.Now.ToString();//tests
+            tesb.Text = MenuBar.dimmX;//tests
+
+
+
+        }
+
+
+        /////////////////////////////////////////// Run on startup///////////////////////////////////////////
+
+        private void OnLoad()
+        {
+            string folder = System.IO.Path.Combine(
+             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+             "spaceplanner", "State");
+
+            string filePath = System.IO.Path.Combine(folder, "footer_state.json");
+
+            if (!File.Exists(filePath))
+            {
+                MessageBox.Show("JSON file not found.");
+                return;
+            }
+
+            try
+            {
+                string json = File.ReadAllText(filePath);
+                var data = JsonSerializer.Deserialize<FooterData>(json);
+
+                if (data != null)
+                {
+                    Footer.XText = data.XText;
+                    Footer.YText = data.YText;
+                    Footer.ZText = data.ZText;
+
+                    //MessageBox.Show("Loaded from JSON!"); for debug only
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading JSON: {ex.Message}");
+            }
+        }
+
+        /////////////////////////////////////////// Timer///////////////////////////////////////////
+
+        private void InitializeTimer() 
+        {
+            if (_timer == null)
+            {
+                _timer = new DispatcherTimer();
+                _timer.Interval = TimeSpan.FromSeconds(1); // run every 1 second
+                _timer.Tick += Timer_Tick;
+            }
+
+            _timer.Start(); // start the timer
+
+
+        }
+
+       
+
+
+
 
         public class FooterData
         {
@@ -52,10 +139,14 @@ namespace spaceplanner
             public string YText { get; set; }
             public string ZText { get; set; }
         }
+      
 
-        /// <summary>
+
+
+
+    
         /// ///////////////////////////////////////////////////////////////////////
-        
+
         private void SaveToJson_Click(object sender, RoutedEventArgs e)
         {
             var data = new FooterData
@@ -78,48 +169,30 @@ namespace spaceplanner
 
             File.WriteAllText(filePath, json);
 
-            MessageBox.Show("Saved to JSON!");
+            ///MessageBox.Show("Saved to JSON!");
         }
 
         /// ///////////////////////////////////////////////////////
 
         private void LoadFromJson_Click(object sender, RoutedEventArgs e)
         {
-            string folder = System.IO.Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "spaceplanner", "State");
+        }
 
-            string filePath = System.IO.Path.Combine(folder, "footer_state.json");
-
-            if (!File.Exists(filePath))
-            {
-                MessageBox.Show("JSON file not found.");
-                return;
-            }
-
-            try
-            {
-                string json = File.ReadAllText(filePath);
-                var data = JsonSerializer.Deserialize<FooterData>(json);
-
-                if (data != null)
-                {
-                    Footer.XText = data.XText;
-                    Footer.YText = data.YText;
-                    Footer.ZText = data.ZText;
-
-                    MessageBox.Show("Loaded from JSON!");
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error loading JSON: {ex.Message}");
-            }
-
-           
-            ////////////////////////////////////////////////////////////////////
-            //
+        private void SideBar_Loaded(object sender, RoutedEventArgs e)
+        {
 
         }
+
+
+        ////////////////////////////////////////////////////////////////////
+        //
+
+
+
+
+
     }
+
+        
+    
 }

@@ -24,5 +24,20 @@ namespace spaceplanner.View.UserControls
         {
             InitializeComponent();
         }
+
+        private void ADD_Click(object sender, RoutedEventArgs e)
+        {
+
+            Rectangle rect = new Rectangle
+            {
+                Width = 100,
+                Height = 50,
+                Fill = Brushes.Blue,
+                Stroke = Brushes.Black,
+                StrokeThickness = 2
+            };
+
+            Vievport.MyCanvas.Children.Add(rect);
+        }
     }
 }

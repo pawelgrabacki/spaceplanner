@@ -13,8 +13,8 @@
         </Grid.RowDefinitions>
 
         <StackPanel  Orientation="Horizontal" Grid.Row="0">
-            <Button   Content="1" Width="30"/>
-            <Button   Content="1" Width="30"/>
+            <Button   x:Name="ADD" Content="+" Width="30" Click="ADD_Click"/>
+            <Button   Content="-" Width="30"/>
             <Button   Content="1" Width="30"/>
         </StackPanel>
         <ListBox x:Name="MyListbox" Grid.Row="1">
