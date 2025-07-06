@@ -37,7 +37,7 @@ namespace spaceplanner.View.UserControls
                 StrokeThickness = 2
             };
 
-            Vievport.MyCanvas.Children.Add(rect);
+            //Vievport.MyCanvas.Children.Add(rect);
         }
     }
 }

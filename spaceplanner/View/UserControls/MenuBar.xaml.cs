@@ -46,9 +46,9 @@ namespace spaceplanner.View.UserControls
                 string filePath = saveFileDialog.FileName;
 
                 // You can customize this text or get it from a TextBox etc.
-                string content ="test";
-                
-                
+                string content = "test";
+
+
 
                 File.WriteAllText(filePath, content);
 
@@ -66,5 +66,15 @@ namespace spaceplanner.View.UserControls
         {
             MessageBox.Show("Alpha 0.1");
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            
+        }
+
+
+
     }
 }
+
+

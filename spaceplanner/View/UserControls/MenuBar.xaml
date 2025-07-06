@@ -37,11 +37,11 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <Button Content="TestButton" Width="100" Margin="5,5,5,5"/>
-            <Button Content="TestButton2" Width="100" Margin="0,5,128,5" Grid.Column="1" Grid.ColumnSpan="2"/>
-            <Button Content="TestButton2" Width="100" Margin="0,5,128,5" Grid.Column="1" Grid.ColumnSpan="2"/>
-            <Button Content="TestButton2" Width="100" Margin="105,5,23,5" Grid.Column="1"/>
-            <Button Content="TestButton2" Width="100" Margin="210,5,-82,5" Grid.Column="1"/>
+            <Button Content="Center View" Width="100" Margin="5,5,5,5" Click="Button_Click"/>
+            <Button Content="Fit On Screen" Width="100" Margin="0,5,128,5" Grid.Column="1" Grid.ColumnSpan="2"/>
+            
+            <Button Content="Rotate" Width="100" Margin="105,5,23,5" Grid.Column="1"/>
+            <Button Content="TestButton5" Width="100" Margin="210,5,-82,5" Grid.Column="1"/>
         </Grid>
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
@@ -51,9 +51,9 @@
             <GroupBox Grid.Column="1" Header="Space dimmentions " Margin="1,0,-210,4"  BorderBrush="Black" BorderThickness="1">
                 <StackPanel  Orientation="Horizontal" Margin="-3,0,1,0" Height="30">
                     <Label>X:</Label>
-                    <TextBox x:Name="dimmentionsX" Height="20" Width="82"  Text="100cm"/>
+                    <TextBox x:Name="dimmentionsX" Text="{Binding SizeX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="20" Width="82"  />
                     <Label>Y:</Label>
-                    <TextBox x:Name="dimmentionsY" Height="20" Width="83" Margin="0" Text="100cm"/>
+                    <TextBox x:Name="dimmentionsY" Text="{Binding SizeY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="20" Width="83" Margin="0" />
 
 
 

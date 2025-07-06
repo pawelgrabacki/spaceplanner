@@ -1,7 +1,9 @@
 ﻿using spaceplanner.View.UserControls;
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Windows;
@@ -19,26 +21,111 @@ using static spaceplanner.MainWindow;
 namespace spaceplanner
 {
    // 15939 Paweł Grabacki
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window, INotifyPropertyChanged
     {
 
-        private DispatcherTimer _timer;
+
+    
+        /// //////////////////////////////////////////////////// GLOBAL Variables////////////////////////////////////////////////
        
+     
+
+        private int _Number;
+        public int Number
+        {
+            get { return _Number; }
+            set
+            {
+                if (_Number != value)
+                {
+                    _Number = value;
+                    OnPropertyChanged();
+                }
+            }
+
+        }
+       
+        /// /////////////////////////////////////////////////////////
         
+        private int _SizeX = 300;
+        public int SizeX
+        {
+            get { return _SizeX; }
+            set
+            {
+                if (_SizeX != value)
+                {
+                    _SizeX = value;
+                    OnPropertyChanged();
+                }
+            }
+
+        }
+
+        /// /////////////////////////////////////////////////////////
+        private int _SizeY = 300;
+        public int SizeY
+        {
+            get { return _SizeY; }
+            set
+            {
+                if (_SizeY != value)
+                {
+                    _SizeY = value;
+                    OnPropertyChanged();
+                }
+            }
+
+        }
         
+        /// /////////////////////////////////////////////////////////////
+     
+        private DispatcherTimer _timer;
+
+
+
         public MainWindow()
         {
+
+
+            
+            this.DataContext = this;
+
 
 
             InitializeComponent();
             OnLoad();
             InitializeTimer();
 
-            
+            Furniture Chair = new Furniture("Chair");
+            Furniture Table = new Furniture("Table");
+            Furniture Sofa = new Furniture("Sofa");
+
+            tesb.Text = Chair.getName();
 
 
-           
 
+
+            Furniture[] items = { Chair, Table, Sofa };
+
+
+
+            foreach (Furniture item in items)
+            {
+
+
+                SideBar.MyListbox.Items.Add(item.getName());
+                SideBar.MyListbox.Items.Add(item.getImagePath());
+                SideBar.MyListbox.Items.Add(item.getName());
+
+
+                // Sidebar.MyListBox.Items.Add(item);
+            }
+
+
+
+           // double a = double.Parse(MenuBar.dimmX);
+           // double b = double.Parse(MenuBar.dimmX);
 
 
 
@@ -47,29 +134,50 @@ namespace spaceplanner
             Footer.YText = "YY";
             Footer.ZText = "ZZ";
 
-            string dimmX = MenuBar.dimmX;
-            string dimmY = MenuBar.dimmY;
+            //string dimmX = MenuBar.dimmX;
+            //string dimmY = MenuBar.dimmY;
 
 
+
+
+        }
+       
+       
+
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         /////////////////////////////////////////// Updates every 1 second //////////////////////////////////////////
 
 
 
-
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.W)
+            {
+                // Move object up
+                Debug.WriteLine("Pressed W");
+            }
+            else if (e.Key == Key.S)
+            {
+                Debug.WriteLine("Pressed S");
+            }
+        }
 
 
         private void Timer_Tick(object sender, EventArgs e)
         {
-            string[] items = { "a", "b", "c", "d", "e", "f" };
-            foreach (var item in items)
-            {
-                SideBar.MyListbox.Items.Add(item);
-                // Sidebar.MyListBox.Items.Add(item);
-            }
-            tesx.Text = DateTime.Now.ToString();//tests
-            tesb.Text = MenuBar.dimmX;//tests
+
+            //tesx.Text = DateTime.Now.ToString();//tests
+            // tesb.Text = MenuBar.dimmX;//tests
+
+            
+
+
 
 
 
@@ -182,6 +290,12 @@ namespace spaceplanner
         {
 
         }
+
+        private void Viewport_Loaded(object sender, RoutedEventArgs e)
+        {
+
+        }
+
 
 
         ////////////////////////////////////////////////////////////////////
