@@ -30,6 +30,15 @@ namespace spaceplanner
             InitializeComponent();
 
 
+            string[] items = { "a", "b", "c", "d", "e", "f" };
+            foreach (var item in items)
+            {
+                SideBar.MyListbox.Items.Add(item);
+               // Sidebar.MyListBox.Items.Add(item);
+            }
+
+
+
 
 
             string footerX = Footer.XText;
@@ -106,6 +115,11 @@ namespace spaceplanner
             {
                 MessageBox.Show($"Error loading JSON: {ex.Message}");
             }
+
+           
+            ////////////////////////////////////////////////////////////////////
+            //
+
         }
     }
 }

@@ -10,6 +10,6 @@
         <TextBox x:Name="TextBoxX" HorizontalAlignment="Left" Margin="764,0,0,0" TextWrapping="Wrap"  VerticalAlignment="Center" Width="100"/>
         <TextBox x:Name="TextBoxY" HorizontalAlignment="Left" Margin="889,0,0,0" TextWrapping="Wrap"  VerticalAlignment="Center" Width="100"/>
         <TextBox x:Name="TextBoxZ" HorizontalAlignment="Left" Margin="1014,0,0,0" TextWrapping="Wrap"  VerticalAlignment="Center" Width="100"/>
-
+        
     </Grid>
 </UserControl>

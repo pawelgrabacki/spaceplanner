@@ -14,7 +14,7 @@
 	<Grid>
 		<!-- Define Main Rows -->
 		<Grid.RowDefinitions>
-			<RowDefinition Height="70"/>
+			<RowDefinition Height="100"/>
 			<!-- Header -->
 			<RowDefinition/>
 			<!-- Content -->
@@ -27,25 +27,30 @@
 
 		<!-- Main Content -->
 		<Grid Grid.Row="1">
-			<Grid.ColumnDefinitions>
-
-				<ColumnDefinition Width="80*"/>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80*"/>
 				<ColumnDefinition Width="20*"/>
 			</Grid.ColumnDefinitions>
 
+            <!-- Viewport Usercontrol -->
+            <UserControls:Viewport x:Name="Viewport" Grid.Row="1" Grid.Column="0"/>
+
+            <!-- Listbox Usercontrol -->
+            <UserControls:SideBar  x:Name="SideBar" Grid.Column="1"/>
 
 
-			<UserControls:Viewport Grid.Row="1" />
-			<ListBox x:Name="MyListBox" Grid.Column="1"/>
-			<Button  Width ="100" Height="100" Content="Save to JSON" Click="SaveToJson_Click" />
-			<Button  Width ="100" Height="100" Content="Load from JSON" Click="LoadFromJson_Click" Margin="580,232,344,232" />
+
+
+
+            <Button  Width ="100" Height="100" Content="Save to JSON" Click="SaveToJson_Click" Margin="475,182,449,252"  />
+			<Button  Width ="100" Height="100" Content="Load from JSON" Click="LoadFromJson_Click" Margin="370,182,554,252"  />
 		</Grid>
 
 
 
 		<UserControls:MenuBar x:Name="MenuBar"/>
-
-		<!-- Footer -->
+    
+        <!-- Footer -->
 		<UserControls:Footer x:Name="Footer" Grid.Row="2"/>
 
 
