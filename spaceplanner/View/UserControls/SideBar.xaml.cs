@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
+using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -20,24 +22,16 @@ namespace spaceplanner.View.UserControls
     /// </summary>
     public partial class SideBar : UserControl
     {
+    
         public SideBar()
         {
             InitializeComponent();
         }
-
+        
         private void ADD_Click(object sender, RoutedEventArgs e)
         {
+   
 
-            Rectangle rect = new Rectangle
-            {
-                Width = 100,
-                Height = 50,
-                Fill = Brushes.Blue,
-                Stroke = Brushes.Black,
-                StrokeThickness = 2
-            };
-
-            //Vievport.MyCanvas.Children.Add(rect);
         }
     }
 }

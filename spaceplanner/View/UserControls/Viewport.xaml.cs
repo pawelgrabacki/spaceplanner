@@ -24,6 +24,7 @@ namespace spaceplanner.View.UserControls
         {
             InitializeComponent();
 
+      
 
 
 
@@ -96,4 +97,5 @@ namespace spaceplanner.View.UserControls
             set => Canvas.SetTop(MyRect, value);
         }
     }
+
 }

@@ -1,5 +1,6 @@
 ﻿using spaceplanner.View.UserControls;
 using System;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -77,19 +78,26 @@ namespace spaceplanner
             }
 
         }
-        
+
         /// /////////////////////////////////////////////////////////////
-     
+        public class Chair
+        {
+            public string Name { get; set; }
+            public int Width { get; set; }
+            public string Color { get; set; }
+            public string ImagePath { get; set; }
+
+        }
         private DispatcherTimer _timer;
 
 
-
+        public ObservableCollection<Chair> Chairs { get; set; }
         public MainWindow()
         {
 
 
             
-            this.DataContext = this;
+            
 
 
 
@@ -97,16 +105,34 @@ namespace spaceplanner
             OnLoad();
             InitializeTimer();
 
-            Furniture Chair = new Furniture("Chair");
+
+
+
+            Chairs = new ObservableCollection<Chair>
+    {
+        new Chair { Name = "Office Chair", Width = 50, Color = "Red", ImagePath = "pack://application:,,,/Assets/sample.png\"\r\n" },
+        new Chair { Name = "Gaming Chair", Width = 60, Color = "Blue", ImagePath = "Assets/sample.png" },
+        new Chair { Name = "Gaminirg Cha", Width = 60, Color = "Blue", ImagePath = "Assets/sample.png" },
+        new Chair { Name = "Gamidas Chair", Width = 60, Color = "Blue", ImagePath = "Assets/sample.png" },
+        new Chair { Name = "Gamindsag Chair", Width = 60, Color = "Blue", ImagePath = "Assets/sample.png" }
+    };
+            this.DataContext = this;
+            DataContext = this; // Bind DataContext to this window
+
+
+
+
+
+            Furniture asd = new Furniture("Chair");
             Furniture Table = new Furniture("Table");
             Furniture Sofa = new Furniture("Sofa");
 
-            tesb.Text = Chair.getName();
+            //tesb.Text = Chair.getName();
 
 
 
 
-            Furniture[] items = { Chair, Table, Sofa };
+            Furniture[] items = { asd, Table, Sofa };
 
 
 
@@ -114,9 +140,9 @@ namespace spaceplanner
             {
 
 
-                SideBar.MyListbox.Items.Add(item.getName());
-                SideBar.MyListbox.Items.Add(item.getImagePath());
-                SideBar.MyListbox.Items.Add(item.getName());
+                //SideBar.MyListbox.Items.Add(item.getName());
+              //  SideBar.MyListbox.Items.Add(item.getImagePath());
+               // SideBar.MyListbox.Items.Add(item.getRectangle());
 
 
                 // Sidebar.MyListBox.Items.Add(item);
