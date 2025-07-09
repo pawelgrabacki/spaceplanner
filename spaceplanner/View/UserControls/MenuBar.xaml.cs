@@ -14,17 +14,7 @@ namespace spaceplanner.View.UserControls
         }
 
 
-        public string dimmX
-        {
-            get => dimmentionsX.Text;
-            set => dimmentionsX.Text = value;
-        }
-
-        public string dimmY
-        {
-            get => dimmentionsY.Text;
-            set => dimmentionsY.Text = value;
-        }
+       
 
         private void SaveFile(object sender, RoutedEventArgs e)
         {
@@ -69,7 +59,7 @@ namespace spaceplanner.View.UserControls
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            
+           
         }
 
 

@@ -25,16 +25,18 @@ namespace spaceplanner
     public partial class MainWindow : Window, INotifyPropertyChanged
     {
 
-        private string _testImage;
-        public string testImage
+        private string _color;
+        public string color 
         {
-            get => _testImage;
+            get => _color;
             set
             {
-                _testImage = value;
-                OnPropertyChanged(nameof(testImage));
+                _color = value;
+                OnPropertyChanged(nameof(color));
             }
+
         }
+      
 
 
         /// //////////////////////////////////////////////////// GLOBAL Variables////////////////////////////////////////////////

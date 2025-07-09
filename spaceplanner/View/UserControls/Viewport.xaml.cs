@@ -27,73 +27,45 @@ namespace spaceplanner.View.UserControls
 
             
 
-            Rectangle rect = new Rectangle
 
 
-            {
-                Width = 500,
-                Height = 500
-                
-
-            };
-
-
-            MyCanvas.Children.Add(rect);
-            MyCanvas.Loaded += (s, e) =>
-            {
-                double centerX = (MyCanvas.ActualWidth - rect.Width) / 2;
-                double centerY = (MyCanvas.ActualHeight - rect.Height) / 2;
-
-                Canvas.SetLeft(rect, centerX);
-                Canvas.SetTop(rect, centerY);
-            };
+          
         }
 
-        private bool isDragging = false;
-        private Point clickPosition;
-
-        private void MyRect_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            isDragging = true;
-            clickPosition = e.GetPosition(MyCanvas);
-            MyRect.CaptureMouse(); // Lock input to the rectangle
-        }
-
-        private void MyRect_MouseMove(object sender, MouseEventArgs e)
-        {
-            if (isDragging)
+        private void RectangleMouseMove(object sender, MouseEventArgs e) {
+            if (e.MiddleButton == MouseButtonState.Pressed)
             {
-                Point currentPosition = e.GetPosition(MyCanvas);
-
-                double offsetX = currentPosition.X - clickPosition.X;
-                double offsetY = currentPosition.Y - clickPosition.Y;
-
-                double newLeft = Canvas.GetLeft(MyRect) + offsetX;
-                double newTop = Canvas.GetTop(MyRect) + offsetY;
-
-                Canvas.SetLeft(MyRect, newLeft);
-                Canvas.SetTop(MyRect, newTop);
-
-                clickPosition = currentPosition;
+                DragDrop.DoDragDrop(MyRectf, MyRectf, DragDropEffects.Move);
             }
-        }
 
-        private void MyRect_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        
+        }
+        private void Canvas_Drop(object sender, DragEventArgs e)
         {
-            isDragging = false;
-            MyRect.ReleaseMouseCapture(); // Release mouse control
+           
+                Point dropPosition = e.GetPosition(MyCanvas);
+
+                Canvas.SetLeft(MyRectf, dropPosition.X);
+                Canvas.SetTop(MyRectf, dropPosition.Y);
+            
+
+
         }
 
+       
+
+     
+        
         public double MyRectPosX
         {
-            get => Canvas.GetLeft(MyRect);
-            set => Canvas.SetLeft(MyRect, value);
+            get => Canvas.GetLeft(MyRectf);
+            set => Canvas.SetLeft(MyRectf, value);
         }
 
         public double MyRectPosY
         {
-            get => Canvas.GetTop(MyRect);
-            set => Canvas.SetTop(MyRect, value);
+            get => Canvas.GetTop(MyRectf);
+            set => Canvas.SetTop(MyRectf, value);
         }
     }
 

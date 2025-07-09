@@ -45,11 +45,6 @@
 
             <!--<Button  Width ="100" Height="100" Content="Save to JSON" Click="SaveToJson_Click" Margin="475,182,449,252"  />-->
             <!-- <Button  Width ="100" Height="100" Content="Load from JSON" Click="LoadFromJson_Click" Margin="370,182,554,252"  />-->
-            <TextBox x:Name="tesx" HorizontalAlignment="Left" Margin="181,252,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120"/>
-            <TextBox x:Name="tesb" HorizontalAlignment="Left" Margin="181,163,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
-            <TextBox Text="{Binding Number, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="314,347,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120"/>
-            <TextBox Text="{Binding Number, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="314,391,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Width="120"/>
-            <TextBox x:Name="tesc" HorizontalAlignment="Left" Margin="663,252,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120"/>
 
         </Grid>
 

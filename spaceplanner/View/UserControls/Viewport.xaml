@@ -6,14 +6,18 @@
              xmlns:local="clr-namespace:spaceplanner.View.UserControls"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Canvas x:Name="MyCanvas"  Background="White">
-        <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
-            <Label Content="Top View" Canvas.Left="662" HorizontalAlignment="Left" VerticalAlignment="Center" Width="58" />
-            <Label Content="Zoom 100%" Canvas.Left="662" HorizontalAlignment="Left" VerticalAlignment="Center" Width="58" />
+    <Canvas x:Name="MyCanvas"  Background="White" AllowDrop="True" Drop="Canvas_Drop">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+            <Label Content="Top View" Width="58" />
+            <Label Content="Zoom 100%" Width="58" />
 
         </StackPanel>
-        <Rectangle   x:Name="MyRect" Fill="LightBlue" Width="{Binding SizeX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="{Binding SizeY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-        <Rectangle Height="100" Canvas.Left="339" Stroke="Black" Canvas.Top="175" Width="100" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+        <Rectangle   x:Name="MyRectf" Fill="LightBlue"  
+                     Canvas.Left="30"
+                     Canvas.Top="30"
+                     MouseMove="RectangleMouseMove" 
+                     Width="{Binding SizeX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                     Height="{Binding SizeY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Image x:Name="imagea" Width="30" Height="30"/>
     
 
