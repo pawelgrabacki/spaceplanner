@@ -11,7 +11,24 @@
             <Label Content="Top View" Width="58" />
             <Label Content="Zoom 100%" Width="58" />
 
+
         </StackPanel>
+
+
+
+        <Image Source="/View/Assets/favicon.ico" 
+                       Stretch="UniformToFill"
+                        Width="30" Height="30"  
+                       Canvas.Top="30" 
+                       Canvas.Left="400"/>
+
+        <Rectangle Width="100" Height="100" Fill="Blue" Canvas.Left="672" Canvas.Top="54">
+            <Rectangle.RenderTransform>
+                <RotateTransform Angle="45" CenterX="50" CenterY="50"/>
+            </Rectangle.RenderTransform>
+        </Rectangle>
+
+
         <Rectangle   x:Name="MyRectf" Fill="LightBlue"  
                      Canvas.Left="30"
                      Canvas.Top="30"
@@ -19,7 +36,7 @@
                      Width="{Binding SizeX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                      Height="{Binding SizeY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Image x:Name="imagea" Width="30" Height="30"/>
-    
+
 
 
     </Canvas>
