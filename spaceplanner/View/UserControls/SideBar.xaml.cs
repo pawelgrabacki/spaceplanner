@@ -14,6 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace spaceplanner.View.UserControls
 {
@@ -26,6 +27,8 @@ namespace spaceplanner.View.UserControls
         public SideBar()
         {
             InitializeComponent();
+
+           
         }
         
         private void ADD_Click(object sender, RoutedEventArgs e)

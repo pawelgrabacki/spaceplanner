@@ -25,11 +25,21 @@ namespace spaceplanner
     public partial class MainWindow : Window, INotifyPropertyChanged
     {
 
+        private string _testImage;
+        public string testImage
+        {
+            get => _testImage;
+            set
+            {
+                _testImage = value;
+                OnPropertyChanged(nameof(testImage));
+            }
+        }
 
-    
+
         /// //////////////////////////////////////////////////// GLOBAL Variables////////////////////////////////////////////////
-       
-     
+
+
 
         private int _Number;
         public int Number
@@ -96,8 +106,8 @@ namespace spaceplanner
         {
 
 
-            
-            
+
+           
 
 
 
@@ -106,17 +116,18 @@ namespace spaceplanner
             InitializeTimer();
 
 
-
+           
 
             Chairs = new ObservableCollection<Chair>
     {
-        new Chair { Name = "Office Chair", Width = 50, Color = "Red", ImagePath = "pack://application:,,,/Assets/sample.png\"\r\n" },
-        new Chair { Name = "Gaming Chair", Width = 60, Color = "Blue", ImagePath = "Assets/sample.png" },
-        new Chair { Name = "Gaminirg Cha", Width = 60, Color = "Blue", ImagePath = "Assets/sample.png" },
-        new Chair { Name = "Gamidas Chair", Width = 60, Color = "Blue", ImagePath = "Assets/sample.png" },
-        new Chair { Name = "Gamindsag Chair", Width = 60, Color = "Blue", ImagePath = "Assets/sample.png" }
+        new Chair { Name = "Office Chair", Width = 50, Color = "Red", ImagePath = "/View/Assets/sample.png" },
+        new Chair { Name = "Gaming Chair", Width = 60, Color = "Blue", ImagePath = "/View/Assets/sample.png" },
+        new Chair { Name = "Gaminirg Cha", Width = 60, Color = "Blue", ImagePath = "/View/Assets/sample.png" },
+        new Chair { Name = "Gamidas Chair", Width = 60, Color = "Blue", ImagePath = "/View/Assets/sample.png" },
+        new Chair { Name = "Gamindsag Chair", Width = 60, Color = "Blue", ImagePath = "/View/Assets/sample.png" },
+        new Chair { Name = "Gamindsag Chair", Width = 60, Color = "Blue", ImagePath = "/View/Assets/sample.png" }
     };
-            this.DataContext = this;
+        
             DataContext = this; // Bind DataContext to this window
 
 

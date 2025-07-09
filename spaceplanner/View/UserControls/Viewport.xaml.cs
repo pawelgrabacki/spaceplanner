@@ -24,9 +24,8 @@ namespace spaceplanner.View.UserControls
         {
             InitializeComponent();
 
-      
 
-
+            
 
             Rectangle rect = new Rectangle
 

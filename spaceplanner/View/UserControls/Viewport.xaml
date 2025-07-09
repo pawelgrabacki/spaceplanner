@@ -14,7 +14,8 @@
         </StackPanel>
         <Rectangle   x:Name="MyRect" Fill="LightBlue" Width="{Binding SizeX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="{Binding SizeY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Rectangle Height="100" Canvas.Left="339" Stroke="Black" Canvas.Top="175" Width="100" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-
+        <Image x:Name="imagea" Width="30" Height="30"/>
+    
 
 
     </Canvas>
