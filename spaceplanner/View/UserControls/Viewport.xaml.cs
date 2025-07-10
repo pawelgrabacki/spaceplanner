@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using static spaceplanner.MainWindow;
 
 namespace spaceplanner.View.UserControls
 {
@@ -32,6 +33,8 @@ namespace spaceplanner.View.UserControls
           
         }
 
+
+
         private void RectangleMouseMove(object sender, MouseEventArgs e) {
             if (e.MiddleButton == MouseButtonState.Pressed)
             {
@@ -40,17 +43,65 @@ namespace spaceplanner.View.UserControls
 
         
         }
+        Rectangle rect = new Rectangle
+        {
+            Width = 100,
+            Height = 50,
+            Fill = Brushes.LightBlue,
+            Stroke = Brushes.DarkBlue,
+            StrokeThickness = 2
+        };
+
+     
+
         private void Canvas_Drop(object sender, DragEventArgs e)
         {
            
-                Point dropPosition = e.GetPosition(MyCanvas);
-
-                Canvas.SetLeft(MyRectf, dropPosition.X);
-                Canvas.SetTop(MyRectf, dropPosition.Y);
-            
+                //Point dropPosition = e.GetPosition(MyCanvas);
+                
+                
 
 
+                //Canvas.SetLeft(test, dropPosition.X);
+               // Canvas.SetTop(test, dropPosition.Y);
+
+            if (e.Data.GetDataPresent(typeof(Chair)))
+            {
+                Chair chair = (Chair)e.Data.GetData(typeof(Chair));
+                string sourceName = e.Data.GetData("SourceListBox") as string;
+                string timestamp = e.Data.GetData("Timestamp") as string;
+                //string image = e.Data.GetData("") as string;
+
+                // Use this data however you want
+               MessageBox.Show($"Dropped: {chair.Name} from {sourceName} at {timestamp}");
+
+
+
+                Point pos = e.GetPosition(MyCanvas);
+
+
+                Label myLabel = new Label
+                {
+                    Content = sourceName,
+                    Background = Brushes.LightYellow,
+                    Padding = new Thickness(5),
+                    BorderBrush = Brushes.Gray,
+                    BorderThickness = new Thickness(1)
+                 
+                };
+                // Position it on the canvas
+                Canvas.SetLeft(myLabel, pos.X);
+                Canvas.SetTop(myLabel, pos.Y);
+                myLabel.Content = sourceName;
+                // Add to canvas
+                MyCanvas.Children.Add(myLabel);
+            }
+            // Create UI representation...
         }
+
+
+
+        
 
        
 

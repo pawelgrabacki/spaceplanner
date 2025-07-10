@@ -32,9 +32,13 @@
         <Rectangle   x:Name="MyRectf" Fill="LightBlue"  
                      Canvas.Left="30"
                      Canvas.Top="30"
-                     MouseMove="RectangleMouseMove" 
+                     
+                   
                      Width="{Binding SizeX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                      Height="{Binding SizeY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <Rectangle
+            x:Name="test" Fill="red" Width="40" Height="40"/>
         <Image x:Name="imagea" Width="30" Height="30"/>
 
 
