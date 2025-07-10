@@ -21,8 +21,14 @@ namespace spaceplanner.View.UserControls
     /// </summary>
     public partial class Viewport : UserControl
     {
+
+        private bool isDragging = false;
+        private Point clickPosition;
+        private UIElement draggedElement;
         public Viewport()
         {
+
+
             InitializeComponent();
 
 
@@ -32,7 +38,48 @@ namespace spaceplanner.View.UserControls
 
           
         }
+        private void Image_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            draggedElement = sender as UIElement;
+            clickPosition = e.GetPosition(MyCanvas);
+            isDragging = true;
+            draggedElement.CaptureMouse();
+        }
 
+
+
+
+        private void Image_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (isDragging && draggedElement != null)
+            {
+                Point currentPosition = e.GetPosition(MyCanvas);
+
+                double offsetX = currentPosition.X - clickPosition.X;
+                double offsetY = currentPosition.Y - clickPosition.Y;
+
+                double newLeft = Canvas.GetLeft(draggedElement) + offsetX;
+                double newTop = Canvas.GetTop(draggedElement) + offsetY;
+
+                Canvas.SetLeft(draggedElement, newLeft);
+                Canvas.SetTop(draggedElement, newTop);
+
+                clickPosition = currentPosition;
+            }
+        }
+
+
+
+
+        private void Image_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (isDragging && draggedElement != null)
+            {
+                isDragging = false;
+                draggedElement.ReleaseMouseCapture();
+                draggedElement = null;
+            }
+        }
 
 
         private void RectangleMouseMove(object sender, MouseEventArgs e) {
@@ -43,15 +90,7 @@ namespace spaceplanner.View.UserControls
 
         
         }
-        Rectangle rect = new Rectangle
-        {
-            Width = 100,
-            Height = 50,
-            Fill = Brushes.LightBlue,
-            Stroke = Brushes.DarkBlue,
-            StrokeThickness = 2
-        };
-
+    
 
 
         private void Canvas_Drop(object sender, DragEventArgs e)
@@ -71,21 +110,27 @@ namespace spaceplanner.View.UserControls
                     Padding = new Thickness(5),
                     BorderBrush = Brushes.Gray,
                     BorderThickness = new Thickness(1)
-                };
 
+                };
                 Image myImage = new Image
                 {
-                   Source = new BitmapImage(new Uri(chair.ImagePath, UriKind.RelativeOrAbsolute)),
+                    Source = new BitmapImage(new Uri(chair.ImagePath, UriKind.RelativeOrAbsolute)),
                     Width = 40,
-                    Height = 40,
-                    
-
-
-
+                    Height = 40
                 };
 
-                Canvas.SetLeft(myLabel, pos.X);
-                Canvas.SetTop(myLabel, pos.Y);
+
+
+                // Attach drag events
+                myImage.MouseLeftButtonDown += Image_MouseLeftButtonDown;
+                myImage.MouseMove += Image_MouseMove;
+                myImage.MouseLeftButtonUp += Image_MouseLeftButtonUp;
+
+
+
+
+                //Canvas.SetLeft(myLabel, pos.X);
+                //Canvas.SetTop(myLabel, pos.Y);
                 Canvas.SetLeft(myImage, pos.X);
                 Canvas.SetTop(myImage, pos.Y);
 
