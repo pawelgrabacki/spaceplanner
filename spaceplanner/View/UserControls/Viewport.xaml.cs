@@ -52,52 +52,50 @@ namespace spaceplanner.View.UserControls
             StrokeThickness = 2
         };
 
-     
+
 
         private void Canvas_Drop(object sender, DragEventArgs e)
         {
-           
-                //Point dropPosition = e.GetPosition(MyCanvas);
-                
-                
-
-
-                //Canvas.SetLeft(test, dropPosition.X);
-               // Canvas.SetTop(test, dropPosition.Y);
-
             if (e.Data.GetDataPresent(typeof(Chair)))
             {
                 Chair chair = (Chair)e.Data.GetData(typeof(Chair));
                 string sourceName = e.Data.GetData("SourceListBox") as string;
                 string timestamp = e.Data.GetData("Timestamp") as string;
-                //string image = e.Data.GetData("") as string;
-
-                // Use this data however you want
-               MessageBox.Show($"Dropped: {chair.Name} from {sourceName} at {timestamp}");
-
-
 
                 Point pos = e.GetPosition(MyCanvas);
 
-
                 Label myLabel = new Label
                 {
-                    Content = sourceName,
+                    Content = chair.Name,  
                     Background = Brushes.LightYellow,
                     Padding = new Thickness(5),
                     BorderBrush = Brushes.Gray,
                     BorderThickness = new Thickness(1)
-                 
                 };
-                // Position it on the canvas
+
+                Image myImage = new Image
+                {
+                   Source = new BitmapImage(new Uri(chair.ImagePath, UriKind.RelativeOrAbsolute)),
+                    Width = 40,
+                    Height = 40,
+                    
+
+
+
+                };
+
                 Canvas.SetLeft(myLabel, pos.X);
                 Canvas.SetTop(myLabel, pos.Y);
-                myLabel.Content = sourceName;
-                // Add to canvas
+                Canvas.SetLeft(myImage, pos.X);
+                Canvas.SetTop(myImage, pos.Y);
+
                 MyCanvas.Children.Add(myLabel);
+                MyCanvas.Children.Add(myImage);
             }
-            // Create UI representation...
         }
+
+            // Create UI representation...
+        
 
 
 
