@@ -22,7 +22,8 @@
                        Canvas.Top="30" 
                        Canvas.Left="400"/>
 
-        <Rectangle Width="100" Height="100" Fill="Blue" Canvas.Left="672" Canvas.Top="54">
+        <Rectangle  x:Name="BlueRect"   RenderTransformOrigin="0.5,0.5" Width="100" Height="100" Fill="Blue" Canvas.Left="672" Canvas.Top="54" 
+                   
             <Rectangle.RenderTransform>
                 <RotateTransform Angle="45" CenterX="50" CenterY="50"/>
             </Rectangle.RenderTransform>
@@ -34,10 +35,14 @@
                      Canvas.Top="30"
                      AllowDrop="True"
                      Drop="Canvas_Drop"
-                   
+                     MouseDown="MyRect_MouseDown"
+                        MouseMove="MyRect_MouseMove"
+                    MouseUp="MyRect_MouseUp"
                      Width="{Binding SizeX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                      Height="{Binding SizeY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-
+            <Rectangle.RenderTransform>
+                <ScaleTransform ScaleX="{Binding Scale, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ScaleY="{Binding Scale, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" />
+            </Rectangle.RenderTransform>
             <Rectangle.Effect>
                 <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="5" Opacity="0.5" />
             </Rectangle.Effect>

@@ -39,7 +39,7 @@
             </Grid.ColumnDefinitions>
             <Button Content="Center View" Width="100" Margin="5,5,5,5" Click="Button_Click"/>
             <Button Content="Fit On Screen" Width="100" Margin="0,5,128,5" Grid.Column="1" Grid.ColumnSpan="2"/>
-            
+
             <Button Content="Rotate" Width="100" Margin="105,5,23,5" Grid.Column="1"/>
             <Button Content="TestButton5" Width="100" Margin="210,5,-82,5" Grid.Column="1"/>
         </Grid>
@@ -54,6 +54,7 @@
                     <TextBox x:Name="dimmentionsX" Text="{Binding SizeX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="20" Width="82"  />
                     <Label>Y:</Label>
                     <TextBox x:Name="dimmentionsY" Text="{Binding SizeY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="20" Width="83" Margin="0" />
+                    <TextBox x:Name="dimmentionsd" Text="{Binding Scale, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="20" Width="83" Margin="0" />
 
 
 
@@ -61,6 +62,7 @@
 
 
             </GroupBox>
+            <Slider Grid.Column="1"  Value="{Binding Scale, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="327,22,0,0" VerticalAlignment="Top" Width="120"/>
         </Grid>
 
 

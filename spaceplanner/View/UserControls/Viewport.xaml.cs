@@ -238,7 +238,57 @@ public void SaveLayoutToFile(string filePath)
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            SaveLayoutToFile("/Models/");
+
+        }
+        private bool isMiddleDragging = false;
+        private Point dragStartPoint;
+        private double startLeft, startTop;
+
+
+        private void MyRect_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.MiddleButton == MouseButtonState.Pressed)
+            {
+                isMiddleDragging = true;
+                dragStartPoint = e.GetPosition(MyCanvas);
+
+                // Store original rectangle position
+                startLeft = Canvas.GetLeft(MyRectf);
+                startTop = Canvas.GetTop(MyRectf);
+
+                MyCanvas.CaptureMouse(); // lock mouse to canvas
+            }
+        }
+        private void MyRect_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (isMiddleDragging)
+            {
+                Point current = e.GetPosition(MyCanvas);
+                double offsetX = current.X - dragStartPoint.X;
+                double offsetY = current.Y - dragStartPoint.Y;
+
+                Canvas.SetLeft(MyRectf, startLeft + offsetX);
+                Canvas.SetTop(MyRectf, startTop + offsetY);
+            }
+        }
+
+        private void MyRect_MouseUp(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ChangedButton == MouseButton.Middle)
+            {
+                isMiddleDragging = false;
+                MyCanvas.ReleaseMouseCapture();
+            }
+        }
+
+
+
+        private void Dragtest(object sender, MouseEventArgs e)
+        {
+
+            //BlueRect.ToolTip = "Dragging started at " + e.GetPosition(BlueRect);
+            BlueRect.Fill = Brushes.Red;
+            BlueRect.RenderTransform = new TranslateTransform(30, 0); // Move 30px right
         }
     }
 

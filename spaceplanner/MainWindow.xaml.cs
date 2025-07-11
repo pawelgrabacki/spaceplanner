@@ -38,6 +38,19 @@ namespace spaceplanner
 
         }
 
+        private double _Scale = 1;
+        public double Scale
+        {
+            get => _Scale;
+            set
+            {
+                _Scale = value;
+                OnPropertyChanged(nameof(Scale));
+            }
+
+        }
+
+
 
         private double _MousePosX;
         public double MousePosX
@@ -132,18 +145,23 @@ namespace spaceplanner
         }
         private DispatcherTimer _timer;
 
-
+        
         public ObservableCollection<Chair> Chairs { get; set; }
         public MainWindow()
         {
-
-            
-
+           
 
 
-          
+
+
+
 
             InitializeComponent();
+
+            MenuBar.CenterRectangleRequested += () =>
+            {
+                Viewport.CenterRectangle(); // Viewport method
+            };
             OnLoad();
             InitializeTimer();
 
@@ -218,6 +236,11 @@ namespace spaceplanner
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
+        private void CenterRectangle_Click(object sender, RoutedEventArgs e)
+        {
+            Viewport.CenterRectangle(); // Your method
+        }
+
         /////////////////////////////////////////// Updates every 1 second //////////////////////////////////////////
 
         private void MyCanvas_MouseMove(object sender, MouseEventArgs e)
@@ -240,7 +263,21 @@ namespace spaceplanner
                 Debug.WriteLine("Pressed S");
             }
         }
+/*
+        private void MWheel_KeyDown(object sender, MouseEventArgs e)
+        {
 
+            int delta = e.Delta;
+            if (e.Delta > 0)
+                ZoomTransform.ScaleX += 0.1;
+            else
+                ZoomTransform.ScaleX -= 0.1;
+
+            ZoomTransform.ScaleY = ZoomTransform.ScaleX; // uniform scaling
+        }
+*/
+
+      
 
         private void Timer_Tick(object sender, EventArgs e)
         {

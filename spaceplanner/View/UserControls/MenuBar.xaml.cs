@@ -8,6 +8,7 @@ namespace spaceplanner.View.UserControls
 {
     public partial class MenuBar : UserControl
     {
+        public event Action CenterRectangleRequested;
         public MenuBar()
         {
             InitializeComponent();
@@ -59,7 +60,7 @@ namespace spaceplanner.View.UserControls
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-
+            CenterRectangleRequested?.Invoke();
         }
     }
 }
