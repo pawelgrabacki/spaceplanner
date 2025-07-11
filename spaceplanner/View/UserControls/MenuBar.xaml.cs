@@ -59,11 +59,8 @@ namespace spaceplanner.View.UserControls
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-           
+
         }
-
-
-
     }
 }
 

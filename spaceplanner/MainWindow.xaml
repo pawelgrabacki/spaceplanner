@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:spaceplanner"
         xmlns:UserControls="clr-namespace:spaceplanner.View.UserControls"
+        
         mc:Ignorable="d"
         WindowState="Maximized"
         Title="Spaceplanner 2D" Height="720" Width="1280"

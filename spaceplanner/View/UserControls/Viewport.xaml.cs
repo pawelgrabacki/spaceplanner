@@ -50,6 +50,9 @@ namespace spaceplanner.View.UserControls
 
           
         }
+
+
+
         private void Image_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             draggedElement = sender as UIElement;
@@ -126,13 +129,32 @@ public void SaveLayoutToFile(string filePath)
         File.WriteAllText(filePath, json);
     }
 
+       
 
 
 
-
-
-    private void Canvas_Drop(object sender, DragEventArgs e)
+        private void Canvas_Drop(object sender, DragEventArgs e)
         {
+
+
+            if (e.Data.GetDataPresent(typeof(UIElement)))
+            {
+                var element = e.Data.GetData(typeof(UIElement)) as UIElement;
+                if (element != null)
+                {
+                    // Remove the item from its parent
+                    var parent = VisualTreeHelper.GetParent(element) as Panel;
+                    if (parent != null)
+                    {
+                        parent.Children.Remove(element);
+                    }
+
+                    // DO NOT add to canvas = item "disappears"
+                }
+            }
+
+            e.Handled = true;
+
             if (e.Data.GetDataPresent(typeof(Chair)))
             {
                 Chair chair = (Chair)e.Data.GetData(typeof(Chair));
@@ -178,17 +200,30 @@ public void SaveLayoutToFile(string filePath)
             }
         }
 
-            // Create UI representation...
-        
+        // Create UI representation...
+
+        public void CenterRectangle()
+        {
+            double canvasWidth = MyCanvas.ActualWidth;
+            double canvasHeight = MyCanvas.ActualHeight;
+
+            double rectWidth = MyRectf.Width;
+            double rectHeight = MyRectf.Height;
+
+            double left = (canvasWidth - rectWidth) / 2;
+            double top = (canvasHeight - rectHeight) / 2;
+
+            Canvas.SetLeft(MyRectf, left);
+            Canvas.SetTop(MyRectf, top);
+        }
 
 
 
-        
 
-       
 
-     
-        
+
+
+
         public double MyRectPosX
         {
             get => Canvas.GetLeft(MyRectf);

@@ -1,46 +1,31 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace spaceplanner.View.UserControls
 {
-    /// <summary>
-    /// Logika interakcji dla klasy Footer.xaml
-    /// </summary>
     public partial class Footer : UserControl
     {
         public Footer()
         {
             InitializeComponent();
         }
-        public string XText
+
+        public double MousePosX
         {
-            get => TextBoxX.Text;
-            set => TextBoxX.Text = value;
+            get => (double)GetValue(MousePosXProperty);
+            set => SetValue(MousePosXProperty, value);
         }
 
-        public string YText
+        public static readonly DependencyProperty MousePosXProperty =
+            DependencyProperty.Register(nameof(MousePosX), typeof(double), typeof(Footer), new PropertyMetadata(0.0));
+
+        public double MousePosY
         {
-            get => TextBoxY.Text;
-            set => TextBoxY.Text = value;
+            get => (double)GetValue(MousePosYProperty);
+            set => SetValue(MousePosYProperty, value);
         }
 
-        public string ZText
-        {
-            get => TextBoxZ.Text;
-            set => TextBoxZ.Text = value;
-        }
+        public static readonly DependencyProperty MousePosYProperty =
+            DependencyProperty.Register(nameof(MousePosY), typeof(double), typeof(Footer), new PropertyMetadata(0.0));
     }
 }
-

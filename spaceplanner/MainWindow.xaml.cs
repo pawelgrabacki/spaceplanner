@@ -27,7 +27,7 @@ namespace spaceplanner
     {
 
         private string _color;
-        public string color 
+        public string color
         {
             get => _color;
             set
@@ -37,9 +37,33 @@ namespace spaceplanner
             }
 
         }
-      
 
 
+        private double _MousePosX;
+        public double MousePosX
+        {
+            get => _MousePosX;
+            set
+            {
+                _MousePosX = value;
+                OnPropertyChanged(nameof(MousePosX));
+            }
+
+        }
+
+        private double _MousePosY;
+        public double MousePosY
+        {
+            get => _MousePosY;
+            set
+            {
+                _MousePosY = value;
+                OnPropertyChanged(nameof(MousePosY));
+            }
+
+        }
+
+        
         /// //////////////////////////////////////////////////// GLOBAL Variables////////////////////////////////////////////////
 
 
@@ -61,7 +85,7 @@ namespace spaceplanner
        
         /// /////////////////////////////////////////////////////////
         
-        private int _SizeX = 300;
+        private int _SizeX = 1000;
         public int SizeX
         {
             get { return _SizeX; }
@@ -77,7 +101,7 @@ namespace spaceplanner
         }
 
         /// /////////////////////////////////////////////////////////
-        private int _SizeY = 300;
+        private int _SizeY = 1000;
         public int SizeY
         {
             get { return _SizeY; }
@@ -91,6 +115,8 @@ namespace spaceplanner
             }
 
         }
+
+
 
         /// /////////////////////////////////////////////////////////////
         public class Chair
@@ -111,11 +137,11 @@ namespace spaceplanner
         public MainWindow()
         {
 
+            
 
 
-           
 
-
+          
 
             InitializeComponent();
             OnLoad();
@@ -130,8 +156,6 @@ namespace spaceplanner
         new Chair { Name = "Desk", Width = 200, Lenght=400, Color = "Blue", ImagePath = "/View/Assets/sample.png", Tag="chair2"},
         new Chair { Name = "Table", Width = 50, Lenght=50, Color = "Blue", ImagePath = "/View/Assets/sample.png", Tag="chair3"},
         new Chair { Name = "Bookstand", Width = 50, Lenght=50, Color = "Blue", ImagePath = "/View/Assets/sample.png", Tag="chair4" },
-        new Chair { Name = "Gamindsag Chair",Width = 50, Lenght=50, Color = "Blue", ImagePath = "/View/Assets/sample.png", Tag="chair5" },
-        new Chair { Name = "Gamindsag Chair", Width = 50, Lenght=50, Color = "Blue", ImagePath = "/View/Assets/sample.png",  Tag="chair2" }
     };
         
             DataContext = this; // Bind DataContext to this window
@@ -173,9 +197,9 @@ namespace spaceplanner
 
 
 
-            string footerX = Footer.XText;
-            Footer.YText = "YY";
-            Footer.ZText = "ZZ";
+            //string footerX = Footer.XText;
+           // Footer.YText = "YY";
+           // Footer.ZText = "ZZ";
 
             //string dimmX = MenuBar.dimmX;
             //string dimmY = MenuBar.dimmY;
@@ -196,7 +220,13 @@ namespace spaceplanner
 
         /////////////////////////////////////////// Updates every 1 second //////////////////////////////////////////
 
-
+        private void MyCanvas_MouseMove(object sender, MouseEventArgs e)
+        {
+            Point pos = e.GetPosition(Viewport.MyCanvas);
+            MousePosX = pos.X;
+            MousePosY = pos.Y;
+            Debug.WriteLine($"Mouse: X={MousePosX}, Y={MousePosY}");
+        }
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
@@ -250,9 +280,9 @@ namespace spaceplanner
 
                 if (data != null)
                 {
-                    Footer.XText = data.XText;
-                    Footer.YText = data.YText;
-                    Footer.ZText = data.ZText;
+                    //Footer.XText = data.XText;
+                   // Footer.YText = data.YText;
+                   // Footer.ZText = data.ZText;
 
                     //MessageBox.Show("Loaded from JSON!"); for debug only
                 }
@@ -302,9 +332,9 @@ namespace spaceplanner
         {
             var data = new FooterData
             {
-                XText = Footer.XText,
-                YText = Footer.YText,
-                ZText = Footer.ZText
+               // XText = Footer.XText,
+               // YText = Footer.YText,
+               // ZText = Footer.ZText
             };
 
             string json = JsonSerializer.Serialize(data, new JsonSerializerOptions { WriteIndented = true });

@@ -68,8 +68,9 @@ namespace spaceplanner.View.UserControls
         
         private void ADD_Click(object sender, RoutedEventArgs e)
         {
-   
 
+            var popup = new PopupWindow();
+            popup.Show();
         }
     }
 }

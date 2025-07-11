@@ -15,7 +15,7 @@
 
         <!-- Toolbar Buttons -->
         <StackPanel Orientation="Horizontal" Grid.Row="0">
-            <Button x:Name="ADD" Content="+" Width="30" Click="ADD_Click"/>
+            <Button x:Name="ADD" Content="+" Width="30" Click="ADD_Click" />
             <Button Content="-" Width="30"/>
             <Button Content="1" Width="30"/>
         </StackPanel>
@@ -33,6 +33,8 @@
                             <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
                             <TextBlock Text="Width: " Foreground="Gray"/>
                             <TextBlock Text="{Binding Width}"/>
+                            <TextBlock Text="lenght: " Foreground="Gray"/>
+                            <TextBlock Text="{Binding Lenght}"/>
                         </StackPanel>
                     </StackPanel>
                 </DataTemplate>

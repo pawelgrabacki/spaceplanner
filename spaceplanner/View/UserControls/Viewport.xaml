@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:spaceplanner.View.UserControls"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Canvas x:Name="MyCanvas"  Background="White" AllowDrop="True" Drop="Canvas_Drop">
+    <Canvas x:Name="MyCanvas"  Background="#AAAAAA"   AllowDrop="True">
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
             <Label Content="Top View" Width="58" />
             <Label Content="Zoom 100%" Width="58" />
@@ -29,13 +29,19 @@
         </Rectangle>
 
 
-        <Rectangle   x:Name="MyRectf" Fill="LightBlue"  
+        <Rectangle   x:Name="MyRectf" Fill="White"  
                      Canvas.Left="30"
                      Canvas.Top="30"
-                     
+                     AllowDrop="True"
+                     Drop="Canvas_Drop"
                    
                      Width="{Binding SizeX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                     Height="{Binding SizeY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                     Height="{Binding SizeY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+
+            <Rectangle.Effect>
+                <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="5" Opacity="0.5" />
+            </Rectangle.Effect>
+        </Rectangle>
 
         <Rectangle
             x:Name="test" Fill="red" Width="40" Height="40"/>
