@@ -40,6 +40,7 @@
         <Rectangle
             x:Name="test" Fill="red" Width="40" Height="40"/>
         <Image x:Name="imagea" Width="30" Height="30"/>
+        <Button Content="Button" Canvas.Left="239" Canvas.Top="182" Click="Button_Click"/>
 
 
 

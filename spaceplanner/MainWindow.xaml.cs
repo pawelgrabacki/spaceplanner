@@ -17,6 +17,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
+using System.Xml;
 using static spaceplanner.MainWindow;
 
 namespace spaceplanner
@@ -96,8 +97,11 @@ namespace spaceplanner
         {
             public string Name { get; set; }
             public int Width { get; set; }
+
+            public int Lenght { get; set; }
             public string Color { get; set; }
             public string ImagePath { get; set; }
+            public string Tag { get; set; }
 
         }
         private DispatcherTimer _timer;
@@ -122,12 +126,12 @@ namespace spaceplanner
 
             Chairs = new ObservableCollection<Chair>
     {
-        new Chair { Name = "Office Chair", Width = 50, Color = "Red", ImagePath = "/View/Assets/sample.png" },
-        new Chair { Name = "Gaming Chair", Width = 60, Color = "Blue", ImagePath = "/View/Assets/sample.png" },
-        new Chair { Name = "Gaminirg Cha", Width = 60, Color = "Blue", ImagePath = "/View/Assets/sample.png" },
-        new Chair { Name = "Gamidas Chair", Width = 60, Color = "Blue", ImagePath = "/View/Assets/sample.png" },
-        new Chair { Name = "Gamindsag Chair", Width = 60, Color = "Blue", ImagePath = "/View/Assets/sample.png" },
-        new Chair { Name = "Gamindsag Chair", Width = 60, Color = "Blue", ImagePath = "/View/Assets/sample.png" }
+        new Chair { Name = "Office Chair", Width = 200, Lenght=200, Color = "Red", ImagePath = "/View/Assets/sample.png", Tag="chair" },
+        new Chair { Name = "Desk", Width = 200, Lenght=400, Color = "Blue", ImagePath = "/View/Assets/sample.png", Tag="chair2"},
+        new Chair { Name = "Table", Width = 50, Lenght=50, Color = "Blue", ImagePath = "/View/Assets/sample.png", Tag="chair3"},
+        new Chair { Name = "Bookstand", Width = 50, Lenght=50, Color = "Blue", ImagePath = "/View/Assets/sample.png", Tag="chair4" },
+        new Chair { Name = "Gamindsag Chair",Width = 50, Lenght=50, Color = "Blue", ImagePath = "/View/Assets/sample.png", Tag="chair5" },
+        new Chair { Name = "Gamindsag Chair", Width = 50, Lenght=50, Color = "Blue", ImagePath = "/View/Assets/sample.png",  Tag="chair2" }
     };
         
             DataContext = this; // Bind DataContext to this window
@@ -339,12 +343,13 @@ namespace spaceplanner
 
         ////////////////////////////////////////////////////////////////////
         //
+      
 
 
 
 
 
-    }
+}
 
         
     

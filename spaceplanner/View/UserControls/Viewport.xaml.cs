@@ -12,7 +12,10 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Text.Json;
+using System.IO;
 using static spaceplanner.MainWindow;
+
 
 namespace spaceplanner.View.UserControls
 {
@@ -21,6 +24,15 @@ namespace spaceplanner.View.UserControls
     /// </summary>
     public partial class Viewport : UserControl
     {
+
+
+        public class FurnitureItemData
+        {
+            public string Name { get; set; }
+            public string ImagePath { get; set; }
+            public double X { get; set; }
+            public double Y { get; set; }
+        }
 
         private bool isDragging = false;
         private Point clickPosition;
@@ -90,10 +102,36 @@ namespace spaceplanner.View.UserControls
 
         
         }
-    
+
+public void SaveLayoutToFile(string filePath)
+    {
+        List<FurnitureItemData> items = new List<FurnitureItemData>();
+
+        foreach (UIElement child in MyCanvas.Children)
+        {
+            if (child is Image img && img.Tag is Chair chair)
+            {
+                items.Add(new FurnitureItemData
+                {
+                    Name = chair.Name,
+                    ImagePath = chair.ImagePath,
+                    X = Canvas.GetLeft(img),
+                    Y = Canvas.GetTop(img)
+                });
+            }
+        }
+
+        var options = new JsonSerializerOptions { WriteIndented = true };
+        string json = JsonSerializer.Serialize(items, options);
+        File.WriteAllText(filePath, json);
+    }
 
 
-        private void Canvas_Drop(object sender, DragEventArgs e)
+
+
+
+
+    private void Canvas_Drop(object sender, DragEventArgs e)
         {
             if (e.Data.GetDataPresent(typeof(Chair)))
             {
@@ -115,8 +153,9 @@ namespace spaceplanner.View.UserControls
                 Image myImage = new Image
                 {
                     Source = new BitmapImage(new Uri(chair.ImagePath, UriKind.RelativeOrAbsolute)),
-                    Width = 40,
-                    Height = 40
+                    Width = chair.Width,
+                    Height = chair.Lenght,
+                    Tag = chair.Tag
                 };
 
 
@@ -134,7 +173,7 @@ namespace spaceplanner.View.UserControls
                 Canvas.SetLeft(myImage, pos.X);
                 Canvas.SetTop(myImage, pos.Y);
 
-                MyCanvas.Children.Add(myLabel);
+               
                 MyCanvas.Children.Add(myImage);
             }
         }
@@ -160,6 +199,11 @@ namespace spaceplanner.View.UserControls
         {
             get => Canvas.GetTop(MyRectf);
             set => Canvas.SetTop(MyRectf, value);
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            SaveLayoutToFile("/Models/");
         }
     }
 
