@@ -28,7 +28,7 @@
                         <Image  x:Name="dal" Width="50" Height="50"
                                    Margin="5"
                                    Stretch="UniformToFill"
-                                   Source="{Binding ImagePath}" />                
+                                   Source="{Binding ImageIconPath}" />                
                         <StackPanel Orientation="Vertical" Margin="5,0,0,0">
                             <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
                             <TextBlock Text="Width: " Foreground="Gray"/>

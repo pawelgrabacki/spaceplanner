@@ -139,6 +139,7 @@ namespace spaceplanner
 
             public int Lenght { get; set; }
             public string Color { get; set; }
+            public string ImageIconPath { get; set; }
             public string ImagePath { get; set; }
             public string Tag { get; set; }
 
@@ -170,11 +171,13 @@ namespace spaceplanner
 
             Chairs = new ObservableCollection<Chair>
     {
-        new Chair { Name = "Office Chair", Width = 200, Lenght=200, Color = "Red", ImagePath = "/View/Assets/sample.png", Tag="chair" },
-        new Chair { Name = "Desk", Width = 200, Lenght=400, Color = "Blue", ImagePath = "/View/Assets/sample.png", Tag="chair2"},
-        new Chair { Name = "Table", Width = 50, Lenght=50, Color = "Blue", ImagePath = "/View/Assets/sample.png", Tag="chair3"},
-        new Chair { Name = "Bookstand", Width = 50, Lenght=50, Color = "Blue", ImagePath = "/View/Assets/sample.png", Tag="chair4" },
-    };
+        //new Chair { Name = "Office Chair", Width = 200, Lenght=200, Color = "Red", ImageIconPath  = "/View/Assets/Office_Chair_01.png", Tag="chair" },
+       // new Chair { Name = "Desk", Width = 200, Lenght=400, Color = "Blue", ImageIconPath  = "/View/Assets/Office_Desk.png", Tag="chair2"},
+       // new Chair { Name = "Table", Width = 50, Lenght=50, Color = "Blue", ImageIconPath  = "/View/Assets/Table_01.png", Tag="chair3"},
+        //new Chair { Name = "Bed", Width = 50, Lenght=50, Color = "Blue", ImageIconPath  = "/View/Assets/Bed_01.png", Tag="chair4" },
+        new Chair { Name = "Couch", Width = 50, Lenght=50, Color = "Blue", ImageIconPath  = "/View/Assets/Couch_01.png", ImagePath = "/View/Assets/Armchair_TopView.png", Tag="chair4" },
+        new Chair { Name = "Armchair", Width = 100, Lenght=100, Color = "Blue", ImageIconPath  = "/View/Assets/ArmChair_01.png", ImagePath = "/View/Assets/Armchair_TopView.png", Tag="chair4" },
+            };
         
             DataContext = this; // Bind DataContext to this window
 
@@ -182,49 +185,9 @@ namespace spaceplanner
 
 
 
-            Furniture asd = new Furniture("Chair");
-            Furniture Table = new Furniture("Table");
-            Furniture Sofa = new Furniture("Sofa");
+        
 
-            //tesb.Text = Chair.getName();
-
-
-
-
-            Furniture[] items = { asd, Table, Sofa };
-
-
-
-            foreach (Furniture item in items)
-            {
-
-
-                //SideBar.MyListbox.Items.Add(item.getName());
-              //  SideBar.MyListbox.Items.Add(item.getImagePath());
-               // SideBar.MyListbox.Items.Add(item.getRectangle());
-
-
-                // Sidebar.MyListBox.Items.Add(item);
-            }
-
-
-
-           // double a = double.Parse(MenuBar.dimmX);
-           // double b = double.Parse(MenuBar.dimmX);
-
-
-
-
-            //string footerX = Footer.XText;
-           // Footer.YText = "YY";
-           // Footer.ZText = "ZZ";
-
-            //string dimmX = MenuBar.dimmX;
-            //string dimmY = MenuBar.dimmY;
-
-
-
-
+          
         }
        
        

@@ -64,7 +64,9 @@ namespace spaceplanner.View.UserControls
             Canvas.SetTop(BlueRect, 0); // Always top
         }
 
-
+      
+        /// /////////// Drag & Rotate ///////////////////////////
+   
 
         private void Image_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
@@ -72,6 +74,32 @@ namespace spaceplanner.View.UserControls
             clickPosition = e.GetPosition(MyCanvas);
             isDragging = true;
             draggedElement.CaptureMouse();
+
+            if (e.RightButton == MouseButtonState.Pressed)
+            {
+                // Get current transform or create a new one
+                RotateTransform rotateTransform;
+
+                // Check if the element already has a RenderTransform and it's a RotateTransform
+                if (draggedElement.RenderTransform is RotateTransform existingTransform)
+                {
+                    rotateTransform = existingTransform;
+                }
+                else
+                {
+                    rotateTransform = new RotateTransform(0);
+                    draggedElement.RenderTransform = rotateTransform;
+
+                    // Optional: Set the rotation center to the middle of the element
+                    draggedElement.RenderTransformOrigin = new Point(0.5, 0.5);
+                }
+
+                // Increase angle by 90 degrees
+                rotateTransform.Angle = (rotateTransform.Angle + 90) % 360;
+            }
+
+
+
         }
 
 
@@ -106,6 +134,8 @@ namespace spaceplanner.View.UserControls
                 isDragging = false;
                 draggedElement.ReleaseMouseCapture();
                 draggedElement = null;
+
+                
             }
         }
 
@@ -142,11 +172,21 @@ public void SaveLayoutToFile(string filePath)
         File.WriteAllText(filePath, json);
     }
 
-       
-
-
-
         private void Canvas_Drop(object sender, DragEventArgs e)
+        {
+            if (e.Data.GetDataPresent(typeof(UIElement)))
+            {
+                // Don't add it to the canvas
+                e.Handled = true;
+            }
+
+            Mouse.OverrideCursor = null;
+        }
+
+
+        /// ////////////////////////////////// Rectangle drop////////////////////////
+
+        private void Rectangle_Drop(object sender, DragEventArgs e)
         {
 
 
