@@ -44,11 +44,24 @@ namespace spaceplanner.View.UserControls
             InitializeComponent();
 
 
-            
+            //MyCanvas.SizeChanged += MyCanvas_SizeChanged;
 
 
 
-          
+
+        }
+
+        private void MyCanvas_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            UpdateBlueRectPosition();
+        }
+
+        private void UpdateBlueRectPosition()
+        {
+            double canvasWidth = MyCanvas.ActualWidth;
+            double rectWidth = BlueRect.Width;
+            Canvas.SetLeft(BlueRect, canvasWidth - rectWidth);
+            Canvas.SetTop(BlueRect, 0); // Always top
         }
 
 
