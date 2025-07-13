@@ -58,16 +58,10 @@ namespace spaceplanner.View.UserControls
 
         private void MyCanvas_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            UpdateBlueRectPosition();
+           
         }
 
-        private void UpdateBlueRectPosition()
-        {
-            double canvasWidth = MyCanvas.ActualWidth;
-            double rectWidth = BlueRect.Width;
-            Canvas.SetLeft(BlueRect, canvasWidth - rectWidth);
-            Canvas.SetTop(BlueRect, 0); // Always top
-        }
+       
 
 
         /// /////////// Drag & Rotate ///////////////////////////
@@ -448,43 +442,7 @@ namespace spaceplanner.View.UserControls
 
 
 
-        private bool isDragginga = false;
-        private Point lastMousePos;
-
-        private void Canvas_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            if (e.ChangedButton == MouseButton.Middle)
-            {
-                isDragginga = true;
-                lastMousePos = e.GetPosition(this);
-                MyRectf.CaptureMouse();
-                e.Handled = true;
-            }
-        }
-
-        private void Canvas_MouseMove(object sender, MouseEventArgs e)
-        {
-            if (isDragginga && Mouse.MiddleButton == MouseButtonState.Pressed)
-            {
-                Point currentPos = e.GetPosition(this);
-                Vector delta = currentPos - lastMousePos;
-
-                CanvasTranslate.X += delta.X;
-                CanvasTranslate.Y += delta.Y;
-
-                lastMousePos = currentPos;
-            }
-        }
-
-        private void Canvas_MouseUp(object sender, MouseButtonEventArgs e)
-        {
-            if (e.ChangedButton == MouseButton.Middle)
-            {
-                isDragginga = false;
-                MyRectf.ReleaseMouseCapture();
-                e.Handled = true;
-            }
-        }
+       
 
 
 

@@ -14,13 +14,6 @@
 
         </StackPanel>
 
-        <Rectangle  x:Name="BlueRect"   RenderTransformOrigin="0.5,0.5" Width="100" Height="100" Fill="Blue" Canvas.Left="464" Canvas.Top="203" HorizontalAlignment="Left" VerticalAlignment="Top" >
-
-            <Rectangle.RenderTransform>
-                <RotateTransform Angle="45" CenterX="50" CenterY="50"/>
-            </Rectangle.RenderTransform>
-        </Rectangle>
-
 
         <Canvas x:Name="MyRectf"
         Width="{Binding SizeX}"
@@ -28,17 +21,14 @@
         Background="White"
         AllowDrop="True"
         Drop="Rectangle_Drop"
-          RenderTransformOrigin="0.5,0.5"
-                MouseLeftButtonDown="DraggableCanvas_MouseLeftButtonDown"
-            MouseMove="DraggableCanvas_MouseMove"
-            MouseLeftButtonUp="DraggableCanvas_MouseLeftButtonUp">
+          RenderTransformOrigin="0.5,0.5">
 
             <Canvas.Effect>
                 <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="5" Opacity="0.5"/>
             </Canvas.Effect>
             <Canvas.RenderTransform>
                 <ScaleTransform ScaleX="{Binding Scale}" ScaleY="{Binding Scale}" />
-                <TranslateTransform x:Name="CanvasTranslate" />
+                
             </Canvas.RenderTransform>
         </Canvas>
         <Button Content="Save layout to json" Canvas.Left="563" Canvas.Top="300" Click="Json" Height="47" Width="147"/>

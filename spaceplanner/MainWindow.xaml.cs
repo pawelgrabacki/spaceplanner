@@ -96,22 +96,24 @@ namespace spaceplanner
             }
 
         }
-       
+
         /// /////////////////////////////////////////////////////////
-        
+
         private int _SizeX = 600;
         public int SizeX
         {
             get { return _SizeX; }
             set
             {
-                if (_SizeX != value)
+                int maxAllowed = 1000; // for example
+                int clampedValue = Math.Min(value, maxAllowed);
+
+                if (_SizeX != clampedValue)
                 {
-                    _SizeX = value;
+                    _SizeX = clampedValue;
                     OnPropertyChanged();
                 }
             }
-
         }
 
         /// /////////////////////////////////////////////////////////
@@ -121,16 +123,22 @@ namespace spaceplanner
             get { return _SizeY; }
             set
             {
-                if (_SizeY != value)
+                int maxAllowed = 1000; // for example
+                int clampedValue = Math.Min(value, maxAllowed);
+
+                if (_SizeY != clampedValue)
                 {
-                    _SizeY = value;
+                    _SizeY = clampedValue;
                     OnPropertyChanged();
                 }
             }
-
         }
 
+      
 
+
+
+     
 
         /// /////////////////////////////////////////////////////////////
         public class Chair
@@ -163,10 +171,10 @@ namespace spaceplanner
                 Viewport.CenterRectangle(); // Viewport method
             };
 
-            MenuBar.ScreenFitRequested += () =>
+           /* MenuBar.ScreenFitRequested += () =>
             {
                 Viewport.ScreenFit(); // Viewport method
-            };
+            };*/
             OnLoad();
             InitializeTimer();
 
@@ -259,7 +267,7 @@ namespace spaceplanner
 
         private void OnLoad()
         {
-            MessageBox.Show("Hi");
+           // MessageBox.Show("Hi");
         }
 
         /////////////////////////////////////////// Timer///////////////////////////////////////////

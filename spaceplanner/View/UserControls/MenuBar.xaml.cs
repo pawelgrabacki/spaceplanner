@@ -65,7 +65,7 @@ namespace spaceplanner.View.UserControls
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
-            ScreenFitRequested?.Invoke();
+            //ScreenFitRequested?.Invoke();
         }
     }
 }
