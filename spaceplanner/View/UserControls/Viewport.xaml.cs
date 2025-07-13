@@ -424,7 +424,7 @@ namespace spaceplanner.View.UserControls
 
 
 
-        private void Json(object sender, RoutedEventArgs e)
+        public void Json()
         {
             string appDataFolder = System.IO.Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
@@ -467,7 +467,7 @@ namespace spaceplanner.View.UserControls
 
 
 
-        private void LoadJson(object sender, RoutedEventArgs e)
+        public void LoadJson()
         {
             string appDataFolder = System.IO.Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),

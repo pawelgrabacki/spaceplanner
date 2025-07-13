@@ -176,6 +176,18 @@ namespace spaceplanner
             {
                 Viewport.ClearCanvas(); // Viewport method
             };
+
+            MenuBar.JsonRequested += () =>
+            {
+                Viewport.Json(); // Viewport method
+            };
+
+
+            MenuBar.LoadJsonRequested += () =>
+            {
+                Viewport.LoadJson(); // Viewport method
+            };
+
             /* MenuBar.ScreenFitRequested += () =>
              {
                  Viewport.ScreenFit(); // Viewport method
@@ -237,6 +249,19 @@ namespace spaceplanner
         {
             Viewport.ClearCanvas(); // Your method
         }
+
+        private void SaveJSON(object sender, RoutedEventArgs e)
+        {
+            Viewport.Json(); // Your method
+        }
+
+        private void LoadJson(object sender, RoutedEventArgs e)
+        {
+            Viewport.LoadJson(); // Your method
+        }
+
+
+
 
         /////////////////////////////////////////// Updates every 1 second //////////////////////////////////////////
 

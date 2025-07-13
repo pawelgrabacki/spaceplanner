@@ -31,8 +31,6 @@
                 
             </Canvas.RenderTransform>
         </Canvas>
-        <Button Content="Save layout to json" Canvas.Left="563" Canvas.Top="300" Click="Json" Height="47" Width="147"/>
-        <Button Content="Load layout from json" Canvas.Left="563" Canvas.Top="352" Click="LoadJson" Height="47" Width="147" HorizontalAlignment="Center" VerticalAlignment="Top"/>
 
 
 
