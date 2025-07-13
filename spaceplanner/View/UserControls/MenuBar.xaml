@@ -41,7 +41,7 @@
             <Button Content="Clear Screen" Width="100" Margin="10,5,570,5" Grid.Column="1" Click="Button_Click_1"/>
             <Button Grid.Column="1" Content="Save Json" HorizontalAlignment="Left" Margin="482,0,0,0" VerticalAlignment="Center" Width="86" Click="Button_Click_2"/>
             <Button Grid.Column="1" Content="Load Json" HorizontalAlignment="Left" Margin="594,0,0,0" VerticalAlignment="Center" Width="86" Click="Button_Click_3"/>
-            <Button Grid.Column="1" Content="Fit Canvas" HorizontalAlignment="Left" Margin="123,0,0,0" VerticalAlignment="Center" Width="94"/>
+            <Button Grid.Column="1" Content="Reset Scale" HorizontalAlignment="Left" Margin="123,0,0,0" VerticalAlignment="Center" Width="94" Click="Button_Click_4"/>
         </Grid>
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
@@ -64,7 +64,7 @@
                     <TextBox x:Name="dimmentionsX" Text="{Binding SizeX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="20" Width="82"  />
                     <Label>Y:</Label>
                     <TextBox x:Name="dimmentionsY" Text="{Binding SizeY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="20" Width="83" Margin="0" />
-                    <TextBox x:Name="dimmentionsd" Text="{Binding Scale, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="20" Width="83" Margin="0" />
+                    <TextBox x:Name="dimmentionsd" Text="{Binding Scale, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="20" Width="83" />
 
 
 

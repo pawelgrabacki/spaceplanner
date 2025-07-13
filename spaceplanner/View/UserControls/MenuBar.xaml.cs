@@ -12,6 +12,7 @@ namespace spaceplanner.View.UserControls
         public event Action ClearCanvasRequested;
         public event Action JsonRequested;
         public event Action LoadJsonRequested;
+        public event Action ResetScaleRequested;
         public MenuBar()
         {
             InitializeComponent();
@@ -79,6 +80,11 @@ namespace spaceplanner.View.UserControls
         private void Button_Click_3(object sender, RoutedEventArgs e)
         {
             LoadJsonRequested?.Invoke();
+        }
+
+        private void Button_Click_4(object sender, RoutedEventArgs e)
+        {
+            ResetScaleRequested?.Invoke();
         }
     }
 }

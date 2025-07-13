@@ -163,6 +163,7 @@ namespace spaceplanner
 
 
         {
+            
 
             InitializeComponent();
 
@@ -188,10 +189,11 @@ namespace spaceplanner
                 Viewport.LoadJson(); // Viewport method
             };
 
-            /* MenuBar.ScreenFitRequested += () =>
+            MenuBar.ResetScaleRequested += () =>
              {
-                 Viewport.ScreenFit(); // Viewport method
-             };*/
+                 ResetScale();
+                 
+             };
             OnLoad();
             InitializeTimer();
 
@@ -242,12 +244,14 @@ namespace spaceplanner
         private void CenterRectangle_Click(object sender, RoutedEventArgs e)
         {
             Viewport.CenterRectangle(); // Your method
+            
         }
 
 
         private void ClearCanvas(object sender, RoutedEventArgs e)
         {
             Viewport.ClearCanvas(); // Your method
+            Scale = 3;
         }
 
         private void SaveJSON(object sender, RoutedEventArgs e)
@@ -259,6 +263,14 @@ namespace spaceplanner
         {
             Viewport.LoadJson(); // Your method
         }
+
+        private void ResetScale()
+            {
+
+            Scale = 1.0;
+
+        }
+        
 
 
 
@@ -343,17 +355,19 @@ namespace spaceplanner
 
         }
 
+       
+
 
 
         ////////////////////////////////////////////////////////////////////
         //
-      
 
 
 
 
 
-}
+
+    }
 
         
     
