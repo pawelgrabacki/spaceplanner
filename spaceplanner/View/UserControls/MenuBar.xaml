@@ -38,10 +38,7 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <Button Content="Center View" Width="100" Margin="5,5,5,5" Click="Button_Click"/>
-            <Button Content="Fit On Screen" Width="100" Margin="0,5,128,5" Grid.Column="1" Grid.ColumnSpan="2"/>
-
-            <Button Content="Rotate" Width="100" Margin="105,5,23,5" Grid.Column="1"/>
-            <Button Content="TestButton5" Width="100" Margin="210,5,-82,5" Grid.Column="1"/>
+            <Button Content="Fit On Screen" Width="100" Margin="0,5,128,5" Grid.Column="1" Grid.ColumnSpan="2" Click="Button_Click_1"/>
         </Grid>
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>

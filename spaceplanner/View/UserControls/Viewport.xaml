@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:spaceplanner.View.UserControls"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Canvas x:Name="MyCanvas"  Background="#AAAAAA"   Drop="Canvas_Drop">
+    <Canvas x:Name="MyCanvas"  Background="#AAAAAA"   Drop="Canvas_Drop" >
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
             <Label Content="Top View" Width="58" />
             <Label Content="Zoom 100%" Width="58" />
@@ -28,12 +28,17 @@
         Background="White"
         AllowDrop="True"
         Drop="Rectangle_Drop"
-            RenderTransformOrigin="0.5,0.5">
+          RenderTransformOrigin="0.5,0.5"
+                MouseLeftButtonDown="DraggableCanvas_MouseLeftButtonDown"
+            MouseMove="DraggableCanvas_MouseMove"
+            MouseLeftButtonUp="DraggableCanvas_MouseLeftButtonUp">
+
             <Canvas.Effect>
                 <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="5" Opacity="0.5"/>
             </Canvas.Effect>
             <Canvas.RenderTransform>
                 <ScaleTransform ScaleX="{Binding Scale}" ScaleY="{Binding Scale}" />
+                <TranslateTransform x:Name="CanvasTranslate" />
             </Canvas.RenderTransform>
         </Canvas>
         <Button Content="Save layout to json" Canvas.Left="563" Canvas.Top="300" Click="Json" Height="47" Width="147"/>

@@ -62,6 +62,11 @@ namespace spaceplanner.View.UserControls
         {
             CenterRectangleRequested?.Invoke();
         }
+
+        private void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+            ScreenFitRequested?.Invoke();
+        }
     }
 }
 

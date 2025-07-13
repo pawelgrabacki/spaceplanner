@@ -162,6 +162,11 @@ namespace spaceplanner
             {
                 Viewport.CenterRectangle(); // Viewport method
             };
+
+            MenuBar.ScreenFitRequested += () =>
+            {
+                Viewport.ScreenFit(); // Viewport method
+            };
             OnLoad();
             InitializeTimer();
 
@@ -189,8 +194,18 @@ namespace spaceplanner
 
           
         }
-       
-       
+
+
+        private void MyCanvas_MouseEnter(object sender, MouseWheelEventArgs e)
+        {
+            double zoomStep = 0.1;
+            if (e.Delta > 0)
+                Scale += zoomStep;
+            else
+                Scale = Math.Max(0.1, Scale - zoomStep); // Prevent zooming out too far
+        }
+
+
 
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -202,6 +217,12 @@ namespace spaceplanner
         private void CenterRectangle_Click(object sender, RoutedEventArgs e)
         {
             Viewport.CenterRectangle(); // Your method
+        }
+
+
+        private void FitScreen_Click(object sender, RoutedEventArgs e)
+        {
+            Viewport.FitScreen(); // Your method
         }
 
         /////////////////////////////////////////// Updates every 1 second //////////////////////////////////////////
@@ -230,6 +251,8 @@ namespace spaceplanner
 
 
         }
+
+
 
 
         /////////////////////////////////////////// Run on startup///////////////////////////////////////////

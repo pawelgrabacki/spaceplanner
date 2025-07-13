@@ -324,6 +324,28 @@ namespace spaceplanner.View.UserControls
             Canvas.SetTop(MyRectf, top);
         }
 
+        public void FitScreen()
+        {
+            if (MyRectf.RenderTransform is TransformGroup group)
+            {
+                var scale = group.Children.OfType<ScaleTransform>().FirstOrDefault();
+                var translate = group.Children.OfType<TranslateTransform>().FirstOrDefault();
+
+                if (scale != null)
+                {
+                    scale.ScaleX = 1;
+                    scale.ScaleY = 1;
+                }
+
+                if (translate != null)
+                {
+                    translate.X = 0;
+                    translate.Y = 0;
+                }
+            }
+        }
+        
+
 
 
 
@@ -421,6 +443,55 @@ namespace spaceplanner.View.UserControls
 
             File.WriteAllText(filePath, json);
         }
+
+
+
+
+
+        private bool isDragginga = false;
+        private Point lastMousePos;
+
+        private void Canvas_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ChangedButton == MouseButton.Middle)
+            {
+                isDragginga = true;
+                lastMousePos = e.GetPosition(this);
+                MyRectf.CaptureMouse();
+                e.Handled = true;
+            }
+        }
+
+        private void Canvas_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (isDragginga && Mouse.MiddleButton == MouseButtonState.Pressed)
+            {
+                Point currentPos = e.GetPosition(this);
+                Vector delta = currentPos - lastMousePos;
+
+                CanvasTranslate.X += delta.X;
+                CanvasTranslate.Y += delta.Y;
+
+                lastMousePos = currentPos;
+            }
+        }
+
+        private void Canvas_MouseUp(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ChangedButton == MouseButton.Middle)
+            {
+                isDragginga = false;
+                MyRectf.ReleaseMouseCapture();
+                e.Handled = true;
+            }
+        }
+
+
+
+
+
+
+
 
 
 
