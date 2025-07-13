@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:spaceplanner.View.UserControls"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Canvas x:Name="MyCanvas"  Background="#AAAAAA"   AllowDrop="True" Drop="Canvas_Drop">
+    <Canvas x:Name="MyCanvas"  Background="#AAAAAA"   Drop="Canvas_Drop">
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
             <Label Content="Top View" Width="58" />
             <Label Content="Zoom 100%" Width="58" />
@@ -22,23 +22,22 @@
         </Rectangle>
 
 
-        <Rectangle   x:Name="MyRectf" Fill="White"  
-                     Canvas.Left="30"
-                     Canvas.Top="30"
-                     AllowDrop="True"
-                     Drop="Rectangle_Drop"
-                     MouseDown="MyRect_MouseDown"
-                        MouseMove="MyRect_MouseMove"
-                    MouseUp="MyRect_MouseUp"
-                     Width="{Binding SizeX, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                     Height="{Binding SizeY, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-            <Rectangle.RenderTransform>
-                <ScaleTransform ScaleX="{Binding Scale, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ScaleY="{Binding Scale, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" />
-            </Rectangle.RenderTransform>
-            <Rectangle.Effect>
-                <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="5" Opacity="0.5" />
-            </Rectangle.Effect>
-        </Rectangle>
+        <Canvas x:Name="MyRectf"
+        Width="{Binding SizeX}"
+        Height="{Binding SizeY}"
+        Background="White"
+        AllowDrop="True"
+        Drop="Rectangle_Drop"
+            RenderTransformOrigin="0.5,0.5">
+            <Canvas.Effect>
+                <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="5" Opacity="0.5"/>
+            </Canvas.Effect>
+            <Canvas.RenderTransform>
+                <ScaleTransform ScaleX="{Binding Scale}" ScaleY="{Binding Scale}" />
+            </Canvas.RenderTransform>
+        </Canvas>
+        <Button Content="Save layout to json" Canvas.Left="563" Canvas.Top="300" Click="Json" Height="47" Width="147"/>
+        <Button Content="Load layout from json" Canvas.Left="563" Canvas.Top="352" Click="LoadJson" Height="47" Width="147" HorizontalAlignment="Center" VerticalAlignment="Top"/>
 
 
 

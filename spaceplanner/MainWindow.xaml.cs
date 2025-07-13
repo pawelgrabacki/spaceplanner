@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.CompilerServices;
+using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
 using System.Windows;
@@ -98,7 +99,7 @@ namespace spaceplanner
        
         /// /////////////////////////////////////////////////////////
         
-        private int _SizeX = 1000;
+        private int _SizeX = 600;
         public int SizeX
         {
             get { return _SizeX; }
@@ -114,7 +115,7 @@ namespace spaceplanner
         }
 
         /// /////////////////////////////////////////////////////////
-        private int _SizeY = 1000;
+        private int _SizeY = 600;
         public int SizeY
         {
             get { return _SizeY; }
@@ -141,6 +142,8 @@ namespace spaceplanner
             public string Color { get; set; }
             public string ImageIconPath { get; set; }
             public string ImagePath { get; set; }
+            public double Rotation { get; set; }
+            public double Scale { get; set; }
             public string Tag { get; set; }
 
         }
@@ -149,13 +152,9 @@ namespace spaceplanner
         
         public ObservableCollection<Chair> Chairs { get; set; }
         public MainWindow()
+
+
         {
-           
-
-
-
-
-
 
             InitializeComponent();
 
@@ -171,12 +170,13 @@ namespace spaceplanner
 
             Chairs = new ObservableCollection<Chair>
     {
-        //new Chair { Name = "Office Chair", Width = 200, Lenght=200, Color = "Red", ImageIconPath  = "/View/Assets/Office_Chair_01.png", Tag="chair" },
-       // new Chair { Name = "Desk", Width = 200, Lenght=400, Color = "Blue", ImageIconPath  = "/View/Assets/Office_Desk.png", Tag="chair2"},
-       // new Chair { Name = "Table", Width = 50, Lenght=50, Color = "Blue", ImageIconPath  = "/View/Assets/Table_01.png", Tag="chair3"},
-        //new Chair { Name = "Bed", Width = 50, Lenght=50, Color = "Blue", ImageIconPath  = "/View/Assets/Bed_01.png", Tag="chair4" },
-        new Chair { Name = "Couch", Width = 50, Lenght=50, Color = "Blue", ImageIconPath  = "/View/Assets/Couch_01.png", ImagePath = "/View/Assets/Armchair_TopView.png", Tag="chair4" },
-        new Chair { Name = "Armchair", Width = 100, Lenght=100, Color = "Blue", ImageIconPath  = "/View/Assets/ArmChair_01.png", ImagePath = "/View/Assets/Armchair_TopView.png", Tag="chair4" },
+        new Chair { Name = "Office Chair", Width = 100, Lenght=100, Color = "Red", ImageIconPath  = "/View/Assets/Office_Chair_01.png", Scale = 1, ImagePath = "/View/Assets/Officechair_TopView.png", Tag="chair" },
+        new Chair { Name = "Desk", Width = 150, Lenght=150, Color = "Blue", ImageIconPath  = "/View/Assets/Office_Desk.png", Scale = 1, ImagePath = "/View/Assets/Desk_TopView.png",Tag="chair2"},
+        new Chair { Name = "Table", Width = 150, Lenght=150, Color = "Blue", ImageIconPath  = "/View/Assets/Table_01.png", Scale = 1, ImagePath = "/View/Assets/Table_TopView.png",Tag="chair3"},
+        new Chair { Name = "Bed", Width = 200, Lenght=200, Color = "Blue", ImageIconPath  = "/View/Assets/Bed_01.png",  Scale = 1, ImagePath = "/View/Assets/Bed_TopView.png",Tag="chair4" },
+        new Chair { Name = "Couch", Width = 200, Lenght=200, Color = "Blue", ImageIconPath  = "/View/Assets/Couch_01.png",  Scale = 1, ImagePath = "/View/Assets/Couch_TopView.png", Tag="chair4" },
+        new Chair { Name = "Armchair", Width = 100, Lenght=100, Color = "Blue", ImageIconPath  = "/View/Assets/ArmChair_01.png", Scale = 1, ImagePath = "/View/Assets/Armchair_TopView.png", Tag="chair4" },
+        
             };
         
             DataContext = this; // Bind DataContext to this window
@@ -214,32 +214,7 @@ namespace spaceplanner
             Debug.WriteLine($"Mouse: X={MousePosX}, Y={MousePosY}");
         }
 
-        private void Window_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.Key == Key.W)
-            {
-                // Move object up
-                Debug.WriteLine("Pressed W");
-            }
-            else if (e.Key == Key.S)
-            {
-                Debug.WriteLine("Pressed S");
-            }
-        }
-/*
-        private void MWheel_KeyDown(object sender, MouseEventArgs e)
-        {
-
-            int delta = e.Delta;
-            if (e.Delta > 0)
-                ZoomTransform.ScaleX += 0.1;
-            else
-                ZoomTransform.ScaleX -= 0.1;
-
-            ZoomTransform.ScaleY = ZoomTransform.ScaleX; // uniform scaling
-        }
-*/
-
+    
       
 
         private void Timer_Tick(object sender, EventArgs e)
@@ -261,36 +236,7 @@ namespace spaceplanner
 
         private void OnLoad()
         {
-            string folder = System.IO.Path.Combine(
-             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-             "spaceplanner", "State");
-
-            string filePath = System.IO.Path.Combine(folder, "footer_state.json");
-
-            if (!File.Exists(filePath))
-            {
-                MessageBox.Show("JSON file not found.");
-                return;
-            }
-
-            try
-            {
-                string json = File.ReadAllText(filePath);
-                var data = JsonSerializer.Deserialize<FooterData>(json);
-
-                if (data != null)
-                {
-                    //Footer.XText = data.XText;
-                   // Footer.YText = data.YText;
-                   // Footer.ZText = data.ZText;
-
-                    //MessageBox.Show("Loaded from JSON!"); for debug only
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error loading JSON: {ex.Message}");
-            }
+            MessageBox.Show("Hi");
         }
 
         /////////////////////////////////////////// Timer///////////////////////////////////////////
@@ -314,46 +260,13 @@ namespace spaceplanner
 
 
 
-        public class FooterData
-        {
-            public string XText { get; set; }
-            public string YText { get; set; }
-            public string ZText { get; set; }
-        }
-      
-
-
+ 
 
 
     
         /// ///////////////////////////////////////////////////////////////////////
 
-        private void SaveToJson_Click(object sender, RoutedEventArgs e)
-        {
-            var data = new FooterData
-            {
-               // XText = Footer.XText,
-               // YText = Footer.YText,
-               // ZText = Footer.ZText
-            };
-
-            string json = JsonSerializer.Serialize(data, new JsonSerializerOptions { WriteIndented = true });
-
-            // Save to AppData or project folder
-            string folder = System.IO.Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                "spaceplanner", "State");
-
-            Directory.CreateDirectory(folder);
-
-            string filePath = System.IO.Path.Combine(folder, "footer_state.json");
-
-            File.WriteAllText(filePath, json);
-
-            ///MessageBox.Show("Saved to JSON!");
-        }
-
-        /// ///////////////////////////////////////////////////////
+      
 
         private void LoadFromJson_Click(object sender, RoutedEventArgs e)
         {

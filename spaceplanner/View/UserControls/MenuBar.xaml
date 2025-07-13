@@ -17,7 +17,7 @@
             <MenuItem Header="File">
                 <MenuItem Header="New"/>
                 <MenuItem Header="Save" Click="SaveFile"/>
-                <MenuItem Header="Print design" Click="SaveFile"/>
+                <MenuItem Header="Print design" />
             </MenuItem>
             <MenuItem Header="Edit">
 

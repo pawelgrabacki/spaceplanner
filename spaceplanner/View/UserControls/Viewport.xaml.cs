@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,9 +14,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using System.Text.Json;
-using System.IO;
 using static spaceplanner.MainWindow;
+using static System.Formats.Asn1.AsnWriter;
 
 
 namespace spaceplanner.View.UserControls
@@ -32,6 +33,10 @@ namespace spaceplanner.View.UserControls
             public string ImagePath { get; set; }
             public double X { get; set; }
             public double Y { get; set; }
+            public double Width { get; set; }    // 👈 NEW
+            public double Height { get; set; }   // 👈 NEW
+            public double Rotation { get; set; }
+            public double Scale { get; set; }    // 👈 NEW
         }
 
         private bool isDragging = false;
@@ -64,9 +69,9 @@ namespace spaceplanner.View.UserControls
             Canvas.SetTop(BlueRect, 0); // Always top
         }
 
-      
+
         /// /////////// Drag & Rotate ///////////////////////////
-   
+
 
         private void Image_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
@@ -135,123 +140,172 @@ namespace spaceplanner.View.UserControls
                 draggedElement.ReleaseMouseCapture();
                 draggedElement = null;
 
-                
+
             }
         }
 
 
-        private void RectangleMouseMove(object sender, MouseEventArgs e) {
+        private void RectangleMouseMove(object sender, MouseEventArgs e)
+        {
             if (e.MiddleButton == MouseButtonState.Pressed)
             {
                 DragDrop.DoDragDrop(MyRectf, MyRectf, DragDropEffects.Move);
             }
 
-        
+
         }
 
-public void SaveLayoutToFile(string filePath)
-    {
-        List<FurnitureItemData> items = new List<FurnitureItemData>();
-
-        foreach (UIElement child in MyCanvas.Children)
+        public void SaveLayoutToFile(string filePath)
         {
-            if (child is Image img && img.Tag is Chair chair)
-            {
-                items.Add(new FurnitureItemData
-                {
-                    Name = chair.Name,
-                    ImagePath = chair.ImagePath,
-                    X = Canvas.GetLeft(img),
-                    Y = Canvas.GetTop(img)
-                });
-            }
-        }
+            List<FurnitureItemData> items = new List<FurnitureItemData>();
 
-        var options = new JsonSerializerOptions { WriteIndented = true };
-        string json = JsonSerializer.Serialize(items, options);
-        File.WriteAllText(filePath, json);
-    }
+            foreach (UIElement child in MyCanvas.Children)
+            {
+                if (child is Image img && img.Tag is Chair chair)
+                {
+                    items.Add(new FurnitureItemData
+                    {
+                        Name = chair.Name,
+                        ImagePath = chair.ImagePath,
+                        X = Canvas.GetLeft(img),
+                        Y = Canvas.GetTop(img)
+                    });
+                }
+            }
+
+            var options = new JsonSerializerOptions { WriteIndented = true };
+            string json = JsonSerializer.Serialize(items, options);
+            File.WriteAllText(filePath, json);
+        }
 
         private void Canvas_Drop(object sender, DragEventArgs e)
         {
-            if (e.Data.GetDataPresent(typeof(UIElement)))
+
+            if (draggedElement is UIElement elementToRemove)
             {
-                // Don't add it to the canvas
-                e.Handled = true;
+                MyCanvas.Children.Remove(elementToRemove);
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+        public List<FurnitureItemData> ExtractFurnitureItems(Canvas canvas)
+        {
+            var items = new List<FurnitureItemData>();
+
+            foreach (UIElement element in canvas.Children)
+            {
+                if (element is Image image)
+                {
+                    double x = Canvas.GetLeft(image);
+                    double y = Canvas.GetTop(image);
+                    double rotation = 0;
+                    double scale = 1;
+
+                    if (image.RenderTransform is RotateTransform rt)
+                        rotation = rt.Angle;
+                    else if (image.RenderTransform is TransformGroup tg)
+                    {
+                        var rotate = tg.Children.OfType<RotateTransform>().FirstOrDefault();
+                        var scaleTf = tg.Children.OfType<ScaleTransform>().FirstOrDefault();
+                        if (rotate != null) rotation = rotate.Angle;
+                        if (scaleTf != null) scale = scaleTf.ScaleX;
+                    }
+
+                    string name = image.Tag?.ToString() ?? "Unnamed";
+                    string path = image.Source is BitmapImage bmp ? bmp.UriSource?.ToString() : "";
+
+                    items.Add(new FurnitureItemData
+                    {
+                        Name = name,
+                        ImagePath = path,
+                        X = x,
+                        Y = y,
+                        Width = image.Width,
+                        Height = image.Height,
+                        Rotation = rotation,
+                        Scale = scale
+                    });
+                }
             }
 
-            Mouse.OverrideCursor = null;
+            return items;
         }
+
+        public void SaveFurnitureLayout(List<FurnitureItemData> items, string filePath)
+        {
+            var json = JsonSerializer.Serialize(items, new JsonSerializerOptions
+            {
+                WriteIndented = true
+            });
+
+            File.WriteAllText(filePath, json);
+        }
+
+
+
+
+
+
 
 
         /// ////////////////////////////////// Rectangle drop////////////////////////
 
         private void Rectangle_Drop(object sender, DragEventArgs e)
         {
-
-
+            // Remove old item if it's being redragged
             if (e.Data.GetDataPresent(typeof(UIElement)))
             {
                 var element = e.Data.GetData(typeof(UIElement)) as UIElement;
                 if (element != null)
                 {
-                    // Remove the item from its parent
                     var parent = VisualTreeHelper.GetParent(element) as Panel;
-                    if (parent != null)
-                    {
-                        parent.Children.Remove(element);
-                    }
-
-                    // DO NOT add to canvas = item "disappears"
+                    parent?.Children.Remove(element);
                 }
             }
 
             e.Handled = true;
 
+            // Handle Chair drop
             if (e.Data.GetDataPresent(typeof(Chair)))
             {
                 Chair chair = (Chair)e.Data.GetData(typeof(Chair));
                 string sourceName = e.Data.GetData("SourceListBox") as string;
                 string timestamp = e.Data.GetData("Timestamp") as string;
 
-                Point pos = e.GetPosition(MyCanvas);
+                // Position relative to MyRectf (white canvas)
+                Point pos = e.GetPosition(MyRectf);
 
-                Label myLabel = new Label
-                {
-                    Content = chair.Name,  
-                    Background = Brushes.LightYellow,
-                    Padding = new Thickness(5),
-                    BorderBrush = Brushes.Gray,
-                    BorderThickness = new Thickness(1)
-
-                };
                 Image myImage = new Image
                 {
                     Source = new BitmapImage(new Uri(chair.ImagePath, UriKind.RelativeOrAbsolute)),
                     Width = chair.Width,
                     Height = chair.Lenght,
-                    Tag = chair.Tag
+                    Tag = chair.Name, // Save Name for JSON
+                    RenderTransformOrigin = new Point(0.5, 0.5)
                 };
 
-
-
-                // Attach drag events
+                // Attach drag handlers
                 myImage.MouseLeftButtonDown += Image_MouseLeftButtonDown;
                 myImage.MouseMove += Image_MouseMove;
                 myImage.MouseLeftButtonUp += Image_MouseLeftButtonUp;
 
-
-
-
-                //Canvas.SetLeft(myLabel, pos.X);
-                //Canvas.SetTop(myLabel, pos.Y);
+                // Position
                 Canvas.SetLeft(myImage, pos.X);
                 Canvas.SetTop(myImage, pos.Y);
 
-               
-                MyCanvas.Children.Add(myImage);
+                // ✅ Add to MyRectf (not MyCanvas!)
+                MyRectf.Children.Add(myImage);
             }
         }
+
 
         // Create UI representation...
 
@@ -336,13 +390,127 @@ public void SaveLayoutToFile(string filePath)
 
 
 
-        private void Dragtest(object sender, MouseEventArgs e)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        private void Json(object sender, RoutedEventArgs e)
         {
+            string appDataFolder = System.IO.Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+        "SpacePlanner2D");
+            var items = ExtractFurnitureItems(MyRectf);
+            Directory.CreateDirectory(appDataFolder);
 
-            //BlueRect.ToolTip = "Dragging started at " + e.GetPosition(BlueRect);
-            BlueRect.Fill = Brushes.Red;
-            BlueRect.RenderTransform = new TranslateTransform(30, 0); // Move 30px right
+            string filePath = System.IO.Path.Combine(appDataFolder, "layout.json");
+
+            string json = JsonSerializer.Serialize(items, new JsonSerializerOptions
+            {
+                WriteIndented = true
+            });
+
+            File.WriteAllText(filePath, json);
         }
-    }
 
+
+
+
+
+
+
+
+
+
+
+
+
+        private void LoadJson(object sender, RoutedEventArgs e)
+        {
+            string appDataFolder = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "SpacePlanner2D");
+
+            string filePath = System.IO.Path.Combine(appDataFolder, "layout.json");
+
+            LoadFurnitureLayoutFromJson(filePath);
+        }
+
+
+
+
+
+
+        public void LoadFurnitureLayoutFromJson(string filePath)
+        {
+            if (!File.Exists(filePath))
+            {
+                MessageBox.Show("Layout file not found.");
+                return;
+            }
+
+            string json = File.ReadAllText(filePath);
+            var items = JsonSerializer.Deserialize<List<FurnitureItemData>>(json);
+
+            if (items == null || items.Count == 0)
+            {
+                MessageBox.Show("No items in layout.");
+                return;
+            }
+
+            MyRectf.Children.Clear();
+
+            foreach (var item in items)
+            {
+
+
+                string fullImagePath = System.IO.Path.Combine(
+       AppDomain.CurrentDomain.BaseDirectory,
+       item.ImagePath.TrimStart('/').Replace("/", System.IO.Path.DirectorySeparatorChar.ToString())
+   );
+
+                var bitmap = new BitmapImage();
+                bitmap.BeginInit();
+                bitmap.UriSource = new Uri(fullImagePath, UriKind.Absolute);
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.EndInit();
+
+                var image = new Image
+                {
+                    Source = bitmap,
+                    Width = item.Width,
+                    Height = item.Height,
+                    Tag = item.Name,
+                    RenderTransformOrigin = new Point(0.5, 0.5)
+                };
+
+                // Apply rotation and scale
+                var transformGroup = new TransformGroup();
+                transformGroup.Children.Add(new RotateTransform(item.Rotation));
+                transformGroup.Children.Add(new ScaleTransform(item.Scale, item.Scale));
+                image.RenderTransform = transformGroup;
+
+                // Enable dragging
+                image.MouseLeftButtonDown += Image_MouseLeftButtonDown;
+                image.MouseMove += Image_MouseMove;
+                image.MouseLeftButtonUp += Image_MouseLeftButtonUp;
+
+                // Place the image on canvas
+                Canvas.SetLeft(image, item.X);
+                Canvas.SetTop(image, item.Y);
+                MyRectf.Children.Add(image);
+            }
+        }
+
+
+    }
 }
