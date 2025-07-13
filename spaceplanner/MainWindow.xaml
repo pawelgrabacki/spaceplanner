@@ -35,7 +35,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Viewport Usercontrol -->
-            <UserControls:Viewport x:Name="Viewport" Grid.Row="1" Grid.Column="0" Loaded="Viewport_Loaded"/>
+            <UserControls:Viewport x:Name="Viewport" Grid.Column="0" Loaded="Viewport_Loaded" Grid.ColumnSpan="2" Margin="10,10,246,-10"/>
 
             <!-- Listbox Usercontrol -->
             <UserControls:SideBar  x:Name="SideBar" Grid.Column="1" Loaded="SideBar_Loaded"/>

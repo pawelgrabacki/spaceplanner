@@ -45,10 +45,15 @@ namespace spaceplanner
             get => _Scale;
             set
             {
-                _Scale = value;
-                OnPropertyChanged(nameof(Scale));
-            }
+                // Clamp between 0.2 and 4.0
+                double clamped = Math.Max(0.2, Math.Min(4.0, value));
 
+                if (Math.Abs(_Scale - clamped) > 0.0001)
+                {
+                    _Scale = clamped;
+                    OnPropertyChanged(nameof(Scale));
+                }
+            }
         }
 
 
@@ -150,6 +155,7 @@ namespace spaceplanner
             public string Color { get; set; }
             public string ImageIconPath { get; set; }
             public string ImagePath { get; set; }
+            public string OriginalImagePath { get; set; }
             public double Rotation { get; set; }
             public double Scale { get; set; }
             public string Tag { get; set; }
@@ -171,10 +177,17 @@ namespace spaceplanner
                 Viewport.CenterRectangle(); // Viewport method
             };
 
-           /* MenuBar.ScreenFitRequested += () =>
+
+
+            MenuBar.ClearCanvasRequested += () =>
             {
-                Viewport.ScreenFit(); // Viewport method
-            };*/
+                Viewport.ClearCanvas(); // Viewport method
+            };
+
+           
+
+
+
             OnLoad();
             InitializeTimer();
 
@@ -183,7 +196,7 @@ namespace spaceplanner
 
             Chairs = new ObservableCollection<Chair>
     {
-        new Chair { Name = "Office Chair", Width = 100, Lenght=100, Color = "Red", ImageIconPath  = "/View/Assets/Office_Chair_01.png", Scale = 1, ImagePath = "/View/Assets/Officechair_TopView.png", Tag="chair" },
+        new Chair { Name = "Office Chair", Width = 100, Lenght=100, Color = "Red", ImageIconPath  = "/View/Assets/Office_Chair_01.png", Scale = 1, ImagePath = "/View/Assets/Officechair_TopView.png", OriginalImagePath = "/View/Assets/Officechair_TopView.png", Tag="chair" },
         new Chair { Name = "Desk", Width = 150, Lenght=150, Color = "Blue", ImageIconPath  = "/View/Assets/Office_Desk.png", Scale = 1, ImagePath = "/View/Assets/Desk_TopView.png",Tag="chair2"},
         new Chair { Name = "Table", Width = 150, Lenght=150, Color = "Blue", ImageIconPath  = "/View/Assets/Table_01.png", Scale = 1, ImagePath = "/View/Assets/Table_TopView.png",Tag="chair3"},
         new Chair { Name = "Bed", Width = 200, Lenght=200, Color = "Blue", ImageIconPath  = "/View/Assets/Bed_01.png",  Scale = 1, ImagePath = "/View/Assets/Bed_TopView.png",Tag="chair4" },
@@ -202,6 +215,27 @@ namespace spaceplanner
 
           
         }
+        private void CenterRectangle_Click(object sender, RoutedEventArgs e)
+        {
+            Viewport.CenterRectangle(); // Your method
+        }
+
+
+        private void FitScreen_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("aa");
+        }
+
+
+
+
+
+
+        private void ClearCanvas(object sender, RoutedEventArgs e)
+        {
+            Viewport.ClearCanvas();
+        }
+
 
 
         private void MyCanvas_MouseEnter(object sender, MouseWheelEventArgs e)
@@ -222,16 +256,7 @@ namespace spaceplanner
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        private void CenterRectangle_Click(object sender, RoutedEventArgs e)
-        {
-            Viewport.CenterRectangle(); // Your method
-        }
-
-
-        private void FitScreen_Click(object sender, RoutedEventArgs e)
-        {
-            Viewport.FitScreen(); // Your method
-        }
+        
 
         /////////////////////////////////////////// Updates every 1 second //////////////////////////////////////////
 
@@ -313,17 +338,22 @@ namespace spaceplanner
 
         }
 
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            Scale = 1;
+        }
+
 
 
         ////////////////////////////////////////////////////////////////////
         //
-      
 
 
 
 
 
-}
+
+    }
 
         
     

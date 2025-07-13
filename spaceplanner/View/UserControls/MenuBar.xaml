@@ -39,6 +39,7 @@
             </Grid.ColumnDefinitions>
             <Button Content="Center View" Width="100" Margin="5,5,5,5" Click="Button_Click"/>
             <Button Content="Fit On Screen" Width="100" Margin="0,5,128,5" Grid.Column="1" Grid.ColumnSpan="2" Click="Button_Click_1"/>
+            <Button Content="Clear Canvas" Width="100" Margin="105,5,23,5" Grid.Column="1" Click="Button_Click_2"/>
         </Grid>
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
@@ -67,7 +68,7 @@
 
 
             </GroupBox>
-            <Slider Grid.Column="1"  Value="{Binding Scale, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="327,22,0,0" VerticalAlignment="Top" Width="120"/>
+            <Slider Minimum="0.2" Maximum="4" Grid.Column="1"  Value="{Binding Scale, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="303,22,0,0" VerticalAlignment="Top" Width="120"/>
         </Grid>
 
 

@@ -15,10 +15,7 @@
         </StackPanel>
 
 
-        <Canvas x:Name="MyRectf"
-        Width="{Binding SizeX}"
-        Height="{Binding SizeY}"
-        Background="White"
+        <Canvas x:Name="MyRectf" Width="{Binding SizeX}" Height="{Binding SizeY}" Background="White"
         AllowDrop="True"
         Drop="Rectangle_Drop"
           RenderTransformOrigin="0.5,0.5">
@@ -27,12 +24,14 @@
                 <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="5" Opacity="0.5"/>
             </Canvas.Effect>
             <Canvas.RenderTransform>
-                <ScaleTransform ScaleX="{Binding Scale}" ScaleY="{Binding Scale}" />
-                
+                <TransformGroup>
+                    <ScaleTransform x:Name="CanvasScale" ScaleX="{Binding Scale}" ScaleY="{Binding Scale}" />
+                    <TranslateTransform x:Name="CanvasTranslate" />
+                </TransformGroup>
             </Canvas.RenderTransform>
         </Canvas>
-        <Button Content="Save layout to json" Canvas.Left="563" Canvas.Top="300" Click="Json" Height="47" Width="147"/>
-        <Button Content="Load layout from json" Canvas.Left="563" Canvas.Top="352" Click="LoadJson" Height="47" Width="147" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+        <Button Content="Save layout to json" Canvas.Left="679" Canvas.Top="394" Click="Json" Height="27" Width="121"/>
+        <Button Content="Load layout from json" Canvas.Left="679" Canvas.Top="426" Click="LoadJson" Height="24" Width="121" HorizontalAlignment="Left" VerticalAlignment="Top"/>
 
 
 

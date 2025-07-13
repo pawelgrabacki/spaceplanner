@@ -37,6 +37,9 @@ namespace spaceplanner.View.UserControls
             public double Height { get; set; }   // 👈 NEW
             public double Rotation { get; set; }
             public double Scale { get; set; }    // 👈 NEW
+
+            public string OriginalImagePath { get; set; }
+
         }
 
         private bool isDragging = false;
@@ -58,96 +61,117 @@ namespace spaceplanner.View.UserControls
 
         private void MyCanvas_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-           
+
+        }
+        public void ClearCanvas()
+        {
+
+
+            MyRectf.Children.Clear();
+
         }
 
-       
+        public void FitScreen(object sender, SizeChangedEventArgs e)
+        {
 
+
+            MyRectf.Children.Clear();
+
+        }
 
         /// /////////// Drag & Rotate ///////////////////////////
 
 
+        private Point clickOffset;
+
+
+
+        // Flag to prevent jittery multiple right-click rotations
+        private bool rightClickHandled = false;
+
         private void Image_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            draggedElement = sender as UIElement;
-            clickPosition = e.GetPosition(MyCanvas);
-            isDragging = true;
-            draggedElement.CaptureMouse();
-
-            if (e.RightButton == MouseButtonState.Pressed)
+            if (e.LeftButton == MouseButtonState.Pressed)
             {
-                // Get current transform or create a new one
-                RotateTransform rotateTransform;
+                draggedElement = sender as UIElement;
+                if (draggedElement == null) return;
 
-                // Check if the element already has a RenderTransform and it's a RotateTransform
-                if (draggedElement.RenderTransform is RotateTransform existingTransform)
-                {
-                    rotateTransform = existingTransform;
-                }
-                else
-                {
-                    rotateTransform = new RotateTransform(0);
-                    draggedElement.RenderTransform = rotateTransform;
+                double scale = CanvasScale?.ScaleX ?? 1;
+                Point mousePos = e.GetPosition(MyRectf);
 
-                    // Optional: Set the rotation center to the middle of the element
-                    draggedElement.RenderTransformOrigin = new Point(0.5, 0.5);
-                }
+                // Get position of the element
+                double elementX = Canvas.GetLeft(draggedElement);
+                double elementY = Canvas.GetTop(draggedElement);
 
-                // Increase angle by 90 degrees
-                rotateTransform.Angle = (rotateTransform.Angle + 90) % 360;
+                // Compute offset from scaled cursor to top-left
+                clickOffset = new Point(
+                    (mousePos.X / scale) - elementX,
+                    (mousePos.Y / scale) - elementY
+                );
+
+                isDragging = true;
+                rightClickHandled = false; // reset flag on new drag
+                draggedElement.CaptureMouse();
+                e.Handled = true;
             }
-
-
-
         }
-
-
-
 
         private void Image_MouseMove(object sender, MouseEventArgs e)
         {
-            if (isDragging && draggedElement != null)
+            if (isDragging && draggedElement != null && e.LeftButton == MouseButtonState.Pressed)
             {
-                Point currentPosition = e.GetPosition(MyCanvas);
+                double scale = CanvasScale?.ScaleX ?? 1;
+                Point mousePos = e.GetPosition(MyRectf);
+                Point canvasPos = new Point(mousePos.X / scale, mousePos.Y / scale);
 
-                double offsetX = currentPosition.X - clickPosition.X;
-                double offsetY = currentPosition.Y - clickPosition.Y;
-
-                double newLeft = Canvas.GetLeft(draggedElement) + offsetX;
-                double newTop = Canvas.GetTop(draggedElement) + offsetY;
+                double newLeft = canvasPos.X - clickOffset.X;
+                double newTop = canvasPos.Y - clickOffset.Y;
 
                 Canvas.SetLeft(draggedElement, newLeft);
                 Canvas.SetTop(draggedElement, newTop);
 
-                clickPosition = currentPosition;
+                // Rotate once on right-click while dragging
+                if (e.RightButton == MouseButtonState.Pressed && !rightClickHandled)
+                {
+                    rightClickHandled = true;
+
+                    if (sender is Image image)
+                    {
+                        if (image.RenderTransform is TransformGroup group)
+                        {
+                            var rotate = group.Children.OfType<RotateTransform>().FirstOrDefault();
+                            if (rotate != null)
+                            {
+                                rotate.Angle = (rotate.Angle + 90) % 360;
+                            }
+                            else
+                            {
+                                group.Children.Insert(0, new RotateTransform(90));
+                            }
+                        }
+                        else
+                        {
+                            var transformGroup = new TransformGroup();
+                            transformGroup.Children.Add(new RotateTransform(90));
+                            image.RenderTransform = transformGroup;
+                        }
+                    }
+                }
             }
         }
-
-
-
 
         private void Image_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             if (isDragging && draggedElement != null)
             {
                 isDragging = false;
+                rightClickHandled = false; // reset rotation lock
                 draggedElement.ReleaseMouseCapture();
                 draggedElement = null;
-
-
             }
         }
 
 
-        private void RectangleMouseMove(object sender, MouseEventArgs e)
-        {
-            if (e.MiddleButton == MouseButtonState.Pressed)
-            {
-                DragDrop.DoDragDrop(MyRectf, MyRectf, DragDropEffects.Move);
-            }
-
-
-        }
 
         public void SaveLayoutToFile(string filePath)
         {
@@ -161,6 +185,7 @@ namespace spaceplanner.View.UserControls
                     {
                         Name = chair.Name,
                         ImagePath = chair.ImagePath,
+                        OriginalImagePath = chair.OriginalImagePath,
                         X = Canvas.GetLeft(img),
                         Y = Canvas.GetTop(img)
                     });
@@ -225,7 +250,8 @@ namespace spaceplanner.View.UserControls
                         Width = image.Width,
                         Height = image.Height,
                         Rotation = rotation,
-                        Scale = scale
+                        Scale = scale,
+                        OriginalImagePath = path
                     });
                 }
             }
@@ -318,27 +344,9 @@ namespace spaceplanner.View.UserControls
             Canvas.SetTop(MyRectf, top);
         }
 
-        public void FitScreen()
-        {
-            if (MyRectf.RenderTransform is TransformGroup group)
-            {
-                var scale = group.Children.OfType<ScaleTransform>().FirstOrDefault();
-                var translate = group.Children.OfType<TranslateTransform>().FirstOrDefault();
+       
 
-                if (scale != null)
-                {
-                    scale.ScaleX = 1;
-                    scale.ScaleY = 1;
-                }
 
-                if (translate != null)
-                {
-                    translate.X = 0;
-                    translate.Y = 0;
-                }
-            }
-        }
-        
 
 
 
@@ -428,6 +436,8 @@ namespace spaceplanner.View.UserControls
             var items = ExtractFurnitureItems(MyRectf);
             Directory.CreateDirectory(appDataFolder);
 
+            
+
             string filePath = System.IO.Path.Combine(appDataFolder, "layout.json");
 
             string json = JsonSerializer.Serialize(items, new JsonSerializerOptions
@@ -442,7 +452,6 @@ namespace spaceplanner.View.UserControls
 
 
 
-       
 
 
 
@@ -458,21 +467,6 @@ namespace spaceplanner.View.UserControls
 
 
 
-
-
-
-
-
-        private void LoadJson(object sender, RoutedEventArgs e)
-        {
-            string appDataFolder = System.IO.Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                "SpacePlanner2D");
-
-            string filePath = System.IO.Path.Combine(appDataFolder, "layout.json");
-
-            LoadFurnitureLayoutFromJson(filePath);
-        }
 
 
 
@@ -483,7 +477,7 @@ namespace spaceplanner.View.UserControls
         {
             if (!File.Exists(filePath))
             {
-                MessageBox.Show("Layout file not found.");
+                MessageBox.Show("No layout file found.");
                 return;
             }
 
@@ -492,26 +486,38 @@ namespace spaceplanner.View.UserControls
 
             if (items == null || items.Count == 0)
             {
-                MessageBox.Show("No items in layout.");
+                MessageBox.Show("No items found in layout.");
                 return;
             }
 
-            MyRectf.Children.Clear();
-
             foreach (var item in items)
             {
+                // ✅ Skip if item with same name, position and image already exists
+                bool exists = MyRectf.Children
+                    .OfType<Image>()
+                    .Any(img =>
+                        (string)img.Tag == item.Name &&
+                        Math.Abs(Canvas.GetLeft(img) - item.X) < 0.5 &&
+                        Math.Abs(Canvas.GetTop(img) - item.Y) < 0.5 &&
+                        img.Source is BitmapImage bmp &&
+                        bmp.UriSource?.ToString().EndsWith(item.ImagePath, StringComparison.OrdinalIgnoreCase) == true);
 
+                if (exists)
+                    continue;
 
-                string fullImagePath = System.IO.Path.Combine(
-       AppDomain.CurrentDomain.BaseDirectory,
-       item.ImagePath.TrimStart('/').Replace("/", System.IO.Path.DirectorySeparatorChar.ToString())
-   );
-
-                var bitmap = new BitmapImage();
-                bitmap.BeginInit();
-                bitmap.UriSource = new Uri(fullImagePath, UriKind.Absolute);
-                bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                bitmap.EndInit();
+                BitmapImage bitmap = new BitmapImage();
+                try
+                {
+                    bitmap.BeginInit();
+                    bitmap.UriSource = new Uri(item.ImagePath, UriKind.RelativeOrAbsolute);
+                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                    bitmap.EndInit();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Failed to load image: {item.ImagePath}\n{ex.Message}");
+                    continue;
+                }
 
                 var image = new Image
                 {
@@ -522,23 +528,24 @@ namespace spaceplanner.View.UserControls
                     RenderTransformOrigin = new Point(0.5, 0.5)
                 };
 
-                // Apply rotation and scale
                 var transformGroup = new TransformGroup();
                 transformGroup.Children.Add(new RotateTransform(item.Rotation));
                 transformGroup.Children.Add(new ScaleTransform(item.Scale, item.Scale));
                 image.RenderTransform = transformGroup;
 
-                // Enable dragging
                 image.MouseLeftButtonDown += Image_MouseLeftButtonDown;
                 image.MouseMove += Image_MouseMove;
                 image.MouseLeftButtonUp += Image_MouseLeftButtonUp;
 
-                // Place the image on canvas
                 Canvas.SetLeft(image, item.X);
                 Canvas.SetTop(image, item.Y);
+
                 MyRectf.Children.Add(image);
             }
         }
+
+
+
 
 
     }
