@@ -9,6 +9,7 @@ namespace spaceplanner.View.UserControls
     public partial class MenuBar : UserControl
     {
         public event Action CenterRectangleRequested;
+        public event Action ClearCanvasRequested;
         public MenuBar()
         {
             InitializeComponent();
@@ -60,12 +61,12 @@ namespace spaceplanner.View.UserControls
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            CenterRectangleRequested?.Invoke();
+            CenterRectangleRequested.Invoke();
         }
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
-            //ScreenFitRequested?.Invoke();
+            ClearCanvasRequested?.Invoke();
         }
     }
 }

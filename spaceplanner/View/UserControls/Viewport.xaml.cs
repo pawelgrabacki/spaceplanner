@@ -61,7 +61,11 @@ namespace spaceplanner.View.UserControls
            
         }
 
-       
+        public void ClearCanvas()
+        {
+            MyRectf.Children.Clear();
+        }
+
 
 
         /// /////////// Drag & Rotate ///////////////////////////

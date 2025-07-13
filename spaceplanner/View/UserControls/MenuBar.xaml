@@ -38,14 +38,16 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <Button Content="Center View" Width="100" Margin="5,5,5,5" Click="Button_Click"/>
-            <Button Content="Fit On Screen" Width="100" Margin="0,5,128,5" Grid.Column="1" Grid.ColumnSpan="2" Click="Button_Click_1"/>
+            <Button Content="Clear Screen" Width="100" Margin="0,5,128,5" Grid.Column="1" Grid.ColumnSpan="2" Click="Button_Click_1"/>
         </Grid>
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="173.159"/>
+                <ColumnDefinition Width="20.336"/>
+                <ColumnDefinition Width="253.505"/>
             </Grid.ColumnDefinitions>
-            <GroupBox Grid.Column="1" Header="Space dimmentions " Margin="1,0,-31,4"  BorderBrush="Black" BorderThickness="1">
+            <GroupBox Grid.Column="1" Header="Space dimmentions " Margin="1,0,-31,4"  BorderBrush="Black" BorderThickness="1" Grid.ColumnSpan="3">
                 <StackPanel  Orientation="Horizontal" Margin="-3,0,1,0" Height="30" RenderTransformOrigin="0.5,0.5">
                     <StackPanel.RenderTransform>
                         <TransformGroup>
@@ -67,7 +69,7 @@
 
 
             </GroupBox>
-            <Slider Grid.Column="1"  Value="{Binding Scale, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="327,22,0,0" VerticalAlignment="Top" Width="120"/>
+            <Slider Grid.Column="3" Minimum="0.2" Maximum="4"  Value="{Binding Scale, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="134,22,0,0" VerticalAlignment="Top" Width="120"/>
         </Grid>
 
 

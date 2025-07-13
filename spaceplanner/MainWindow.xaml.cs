@@ -171,10 +171,15 @@ namespace spaceplanner
                 Viewport.CenterRectangle(); // Viewport method
             };
 
-           /* MenuBar.ScreenFitRequested += () =>
+
+            MenuBar.ClearCanvasRequested += () =>
             {
-                Viewport.ScreenFit(); // Viewport method
-            };*/
+                Viewport.ClearCanvas(); // Viewport method
+            };
+            /* MenuBar.ScreenFitRequested += () =>
+             {
+                 Viewport.ScreenFit(); // Viewport method
+             };*/
             OnLoad();
             InitializeTimer();
 
@@ -228,9 +233,9 @@ namespace spaceplanner
         }
 
 
-        private void FitScreen_Click(object sender, RoutedEventArgs e)
+        private void ClearCanvas(object sender, RoutedEventArgs e)
         {
-            Viewport.FitScreen(); // Your method
+            Viewport.ClearCanvas(); // Your method
         }
 
         /////////////////////////////////////////// Updates every 1 second //////////////////////////////////////////
