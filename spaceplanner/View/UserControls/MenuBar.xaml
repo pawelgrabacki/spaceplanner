@@ -38,7 +38,10 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <Button Content="Center View" Width="100" Margin="5,5,5,5" Click="Button_Click"/>
-            <Button Content="Clear Screen" Width="100" Margin="0,5,128,5" Grid.Column="1" Grid.ColumnSpan="2" Click="Button_Click_1"/>
+            <Button Content="Clear Screen" Width="100" Margin="10,5,570,5" Grid.Column="1" Click="Button_Click_1"/>
+            <Button Grid.Column="1" Content="Save Json" HorizontalAlignment="Left" Margin="482,0,0,0" VerticalAlignment="Center" Width="86" Click="Button_Click_2"/>
+            <Button Grid.Column="1" Content="Load Json" HorizontalAlignment="Left" Margin="594,0,0,0" VerticalAlignment="Center" Width="86" Click="Button_Click_3"/>
+            <Button Grid.Column="1" Content="Fit Canvas" HorizontalAlignment="Left" Margin="123,0,0,0" VerticalAlignment="Center" Width="94"/>
         </Grid>
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>

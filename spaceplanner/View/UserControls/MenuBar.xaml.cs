@@ -68,6 +68,16 @@ namespace spaceplanner.View.UserControls
         {
             ClearCanvasRequested?.Invoke();
         }
+
+        private void Button_Click_2(object sender, RoutedEventArgs e)
+        {
+            SaveJSON?.Invoke();
+        }
+
+        private void Button_Click_3(object sender, RoutedEventArgs e)
+        {
+            LoadJson?.Invoke();
+        }
     }
 }
 
