@@ -1,4 +1,4 @@
-﻿using spaceplanner.View.UserControls;
+using spaceplanner.View.UserControls;
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -169,6 +169,7 @@ namespace spaceplanner
 
 
         {
+            
 
             InitializeComponent();
 
@@ -178,16 +179,27 @@ namespace spaceplanner
             };
 
 
-
             MenuBar.ClearCanvasRequested += () =>
             {
                 Viewport.ClearCanvas(); // Viewport method
             };
 
-           
+            MenuBar.JsonRequested += () =>
+            {
+                Viewport.Json(); // Viewport method
+            };
 
 
+            MenuBar.LoadJsonRequested += () =>
+            {
+                Viewport.LoadJson(); // Viewport method
+            };
 
+            MenuBar.ResetScaleRequested += () =>
+             {
+                 ResetScale();
+                 
+             };
             OnLoad();
             InitializeTimer();
 
@@ -256,7 +268,39 @@ namespace spaceplanner
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
+        private void CenterRectangle_Click(object sender, RoutedEventArgs e)
+        {
+            Viewport.CenterRectangle(); // Your method
+            
+        }
+
+
+        private void ClearCanvas(object sender, RoutedEventArgs e)
+        {
+            Viewport.ClearCanvas(); // Your method
+            Scale = 3;
+        }
+
+        private void SaveJSON(object sender, RoutedEventArgs e)
+        {
+            Viewport.Json(); // Your method
+        }
+
+        private void LoadJson(object sender, RoutedEventArgs e)
+        {
+            Viewport.LoadJson(); // Your method
+        }
+
+        private void ResetScale()
+            {
+
+            Scale = 1.0;
+
+        }
         
+
+
+
 
         /////////////////////////////////////////// Updates every 1 second //////////////////////////////////////////
 
@@ -338,10 +382,7 @@ namespace spaceplanner
 
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            Scale = 1;
-        }
+       
 
 
 

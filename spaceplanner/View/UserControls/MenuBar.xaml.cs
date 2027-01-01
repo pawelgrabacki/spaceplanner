@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,9 +9,10 @@ namespace spaceplanner.View.UserControls
     public partial class MenuBar : UserControl
     {
         public event Action CenterRectangleRequested;
-        public event Action FitScreenRequested;
         public event Action ClearCanvasRequested;
-
+        public event Action JsonRequested;
+        public event Action LoadJsonRequested;
+        public event Action ResetScaleRequested;
         public MenuBar()
         {
             InitializeComponent();
@@ -63,17 +64,27 @@ namespace spaceplanner.View.UserControls
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            CenterRectangleRequested?.Invoke();
+            CenterRectangleRequested.Invoke();
         }
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
-            FitScreenRequested?.Invoke();
+            ClearCanvasRequested?.Invoke();
         }
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
-            ClearCanvasRequested?.Invoke();
+            JsonRequested?.Invoke();
+        }
+
+        private void Button_Click_3(object sender, RoutedEventArgs e)
+        {
+            LoadJsonRequested?.Invoke();
+        }
+
+        private void Button_Click_4(object sender, RoutedEventArgs e)
+        {
+            ResetScaleRequested?.Invoke();
         }
     }
 }

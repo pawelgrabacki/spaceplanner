@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -66,10 +66,15 @@ namespace spaceplanner.View.UserControls
         public void ClearCanvas()
         {
 
+        public void ClearCanvas()
+        {
+            MyRectf.Children.Clear();
+        }
 
             MyRectf.Children.Clear();
 
-        }
+
+        /// /////////// Drag & Rotate ///////////////////////////
 
         public void FitScreen(object sender, SizeChangedEventArgs e)
         {
@@ -428,7 +433,7 @@ namespace spaceplanner.View.UserControls
 
 
 
-        private void Json(object sender, RoutedEventArgs e)
+        public void Json()
         {
             string appDataFolder = System.IO.Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
@@ -472,6 +477,11 @@ namespace spaceplanner.View.UserControls
 
 
 
+        public void LoadJson()
+        {
+            string appDataFolder = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "SpacePlanner2D");
 
         public void LoadFurnitureLayoutFromJson(string filePath)
         {

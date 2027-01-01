@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="spaceplanner.View.UserControls.Viewport"
+<UserControl x:Class="spaceplanner.View.UserControls.Viewport"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -30,8 +30,6 @@
                 </TransformGroup>
             </Canvas.RenderTransform>
         </Canvas>
-        <Button Content="Save layout to json" Canvas.Left="679" Canvas.Top="394" Click="Json" Height="27" Width="121"/>
-        <Button Content="Load layout from json" Canvas.Left="679" Canvas.Top="426" Click="LoadJson" Height="24" Width="121" HorizontalAlignment="Left" VerticalAlignment="Top"/>
 
 
 
