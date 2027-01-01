@@ -4,6 +4,8 @@ A 2D room planning desktop app for Windows, built with C# and WPF as a universit
 
 Set the size of your space, drag furniture from the sidebar onto a top-down view, and arrange the layout.
 
+![01](docs/01.png)
+
 ## Features
 
 - Furniture library: office chair, desk, table, bed, couch and armchair
